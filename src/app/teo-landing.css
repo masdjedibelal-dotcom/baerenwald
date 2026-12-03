@@ -753,3 +753,26 @@ html.teo-gescrollt .teo-kopf__innen { padding-block: 6px; }
   .teo-fuss__links--recht { flex-direction: row; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
   .teo-fuss__copy { margin-top: 16px !important; }
 }
+
+/* Liquid Glass: nach dem Scrollen schwebt die Kopfzeile am Desktop als Glas-Pille über dem Inhalt */
+@media (min-width: 840px) {
+  .teo-kopf__innen { transition: padding 0.25s ease, margin 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, border-radius 0.25s ease; }
+  html.teo-gescrollt .teo-kopf {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    border-bottom-color: transparent;
+  }
+  html.teo-gescrollt .teo-kopf__innen {
+    margin-top: 10px;
+    max-width: 1120px;
+    padding: 8px 10px 8px 24px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: saturate(1.8) blur(20px);
+    -webkit-backdrop-filter: saturate(1.8) blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 14px 40px -18px rgba(11, 31, 58, 0.35);
+  }
+}
