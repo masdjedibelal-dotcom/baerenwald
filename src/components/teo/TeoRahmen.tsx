@@ -9,8 +9,8 @@ import { MARKE } from "@/lib/marke";
 
 import "@/app/teo-landing.css";
 
-/** Anfrage für Verwaltungen und Bestandshalter (auf TEO zeigt /rechner die Anfrage, ohne Preise). */
-export const TEO_LINK_ANFRAGE = "/rechner";
+/** Anfrage für Verwaltungen und Bestandshalter (Kontaktformular, ohne Preise). */
+export const TEO_LINK_ANFRAGE = "/kontakt";
 
 /** Wortmarke „teo.“ — aus dem quadratischen Logo zugeschnitten. */
 export function TeoLogo({ hell = false }: { hell?: boolean }) {

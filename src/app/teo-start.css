@@ -2068,3 +2068,28 @@
   .ts-pakete__mehr { font-size: 0; }
   .ts-pakete__mehr::after { content: "›"; font-size: 24px; font-weight: 500; color: var(--teo-text-3, #6a7c92); }
 }
+
+/* Praxisbeispiel unter „Ohne/Mit teo“: ein konkreter Fall statt Behauptung, mit direktem Einstieg */
+.teo-site .ts-praxis {
+  margin: 40px auto 0;
+  max-width: 720px;
+  padding: 28px 32px;
+  border-radius: 24px;
+  background: var(--teo-blau-bg);
+  border: 1px solid rgba(11, 31, 58, 0.08);
+  text-align: left;
+}
+.teo-site .ts-praxis__kick {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teo-blau, #1d5fd1);
+}
+.teo-site .ts-praxis h3 { margin: 6px 0 8px; font-size: 22px; color: var(--teo-navy); }
+.teo-site .ts-praxis p { margin: 0 0 20px; font-size: 17px; line-height: 1.5; color: var(--teo-text-2); max-width: 60ch; }
+@media (max-width: 640px) {
+  .teo-site .ts-praxis { padding: 22px 20px; border-radius: 20px; }
+  .teo-site .ts-praxis .teo-btn { width: 100%; justify-content: center; }
+}

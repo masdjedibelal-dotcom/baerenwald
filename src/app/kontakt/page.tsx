@@ -1,14 +1,26 @@
 import type { Metadata } from "next";
 
 import { PageLayout } from "@/components/layout/PageLayout";
+import { TeoKontakt } from "@/components/teo/TeoKontakt";
 import { SITE_CONFIG } from "@/lib/config";
+import { istTeo } from "@/lib/marke";
 
-export const metadata: Metadata = {
-  title: "Kontakt — Bärenwald München",
-  description: `Bauvorhaben besprechen: Projekt anfragen, anrufen oder E-Mail schreiben — wir melden uns ${SITE_CONFIG.responseSlaWithin}.`,
-};
+export const metadata: Metadata = istTeo
+  ? {
+      title: "Kontakt",
+      description: "Schaden melden, Leistung anfragen oder Kennenlernen: kurz schildern, wir melden uns mit einem Angebot für Ihr Haus.",
+    }
+  : {
+      title: "Kontakt — Bärenwald München",
+      description: `Bauvorhaben besprechen: Projekt anfragen, anrufen oder E-Mail schreiben — wir melden uns ${SITE_CONFIG.responseSlaWithin}.`,
+    };
 
+/** Servus TEO: Anfrage-Formular für Verwaltungen und Bestandshalter (früher unter /rechner). */
 export default function KontaktPage() {
+  return istTeo ? <TeoKontakt /> : <BaerenwaldKontakt />;
+}
+
+function BaerenwaldKontakt() {
   return (
     <PageLayout>
       <div className="baerenwald-landing">

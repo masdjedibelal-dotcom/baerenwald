@@ -180,11 +180,14 @@ export function TeoStartseite() {
               Handwerk <span className="ts-hero__ganz">aus einer Hand.</span>
             </span> <span className="ts-hero__zeile ts-hero__zeile--klein ts-blau">Für Verwaltungen in München.</span>
           </h1>
-          <p className="ts-hero__satz">Ob Rohrbruch, Heizungsausfall, Badsanierung, Hausmeister oder Winterdienst: Sie geben uns den Fall, wir erledigen den Rest. Wir nehmen ihn auf, schicken den passenden Betrieb und nehmen die Arbeit ab. Alles läuft digital: Jeder Schritt steht im Tagebuch im Portal, mit Fotos, Angebot und Rechnung.</p>
+          <p className="ts-hero__satz">Ob Rohrbruch, Heizungsausfall, Badsanierung, Hausmeister oder Winterdienst: Sie geben uns den Fall, wir schicken den passenden Betrieb und kümmern uns bis zur Rechnung. Jeden Schritt sehen Sie im Portal, mit Fotos, Angebot und Rechnung.</p>
           <div className="teo-aktionen ts-zentriert">
             <Link href={TEO_LINK_ANFRAGE} className="teo-btn">
               Kontakt aufnehmen
             </Link>
+            <a href={SITE_CONFIG.phoneHref} className="teo-btn teo-btn--rand">
+              {MARKE.firma.telefon}
+            </a>
           </div>
           <p className="ts-hero__zielgruppe">Für Haus-, WEG- und Mietverwaltungen, Eigentümergemeinschaften und Bestandshalter.</p>
         </div>
@@ -244,6 +247,17 @@ export function TeoStartseite() {
             </div>
           </div>
           <p className="ts-kosten__zeile">So betreuen Sie mehr Häuser mit demselben Team.</p>
+          <div className="ts-praxis">
+            <span className="ts-praxis__kick">Aus der Praxis</span>
+            <h3>Wasserschaden im Treppenhaus</h3>
+            <p>
+              Die Mieterin meldet den Fleck an der Decke. Wir schicken Installateur, Trocknung und Maler. Sie sehen jeden Schritt mit Fotos und
+              bekommen am Ende eine Rechnung, ohne einen einzigen Anruf.
+            </p>
+            <Link href={`${TEO_LINK_ANFRAGE}?l=schaden`} className="teo-btn">
+              Schaden melden
+            </Link>
+          </div>
         </div>
       </section>
 
