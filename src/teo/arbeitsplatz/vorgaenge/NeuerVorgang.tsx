@@ -8,33 +8,56 @@ import { MELDE_BEREICHE } from '@/lib/org/melde-bereiche'
 import { MELDE_BEREICH_ICON } from '@/lib/org/melde-bereich-icons'
 import { MockBtn, MockField, MockIcon, MockInput, MockSelect, MockTextarea } from '@/teo/arbeitsplatz/kit'
 import { vorgangAnlegen } from '@/teo/arbeitsplatz/aktionen/vorgang'
+import { TEO_PAKETE, teoPaket } from '@/teo/leistungen/pakete'
 
 const MAX_FOTOS = 8
 
-type Schritt = 'objekt' | 'bereich' | 'details'
+/** Website-Icons der Leistungen (Lucide) → Tabler-Namen im Arbeitsplatz-Kit */
+const PAKET_TABLER: Record<string, string> = {
+  'search-check': 'search',
+  droplets: 'droplet',
+  wrench: 'tool',
+  'key-round': 'key',
+  'calendar-check': 'clipboard-check',
+  sparkles: 'sparkles',
+  snowflake: 'calendar-event',
+}
+
+type Schritt = 'leistung' | 'objekt' | 'bereich' | 'details'
 
 /**
  * Neue Anfrage — geführt wie die Mieter-Meldung: Objekt → Was ist betroffen? → Beschreibung & Fotos.
  * Jeder Schritt eine Frage, Kacheln zum Antippen, unten ein Knopf.
+ * Mit `leistungModus`: Leistung anfragen (Objekt-Check, Winterdienst …) → Haus → Notiz; ohne Preis, landet als Anfrage.
  */
 export function NeuerVorgang({
   objekte,
   einheiten,
   vorauswahl,
   fertigHref,
+  leistungModus = false,
+  leistungVorauswahl = null,
 }: {
   objekte: Array<{ id: string; name: string }>
   einheiten: Array<{ objektId: string; bezeichnung: string }>
   vorauswahl: string | null
   /** Ziel nach dem Absenden (MeinTEO: /mein); sonst der neue Vorgang im Arbeitsplatz */
   fertigHref?: string
+  /** „+“ → Leistung anfragen */
+  leistungModus?: boolean
+  leistungVorauswahl?: string | null
 }) {
   const router = useRouter()
   const start = vorauswahl && objekte.some((o) => o.id === vorauswahl) ? vorauswahl : objekte.length === 1 ? objekte[0]!.id : ''
   const [objektId, setObjektId] = useState(start)
-  const [schritt, setSchritt] = useState<Schritt>(start ? 'bereich' : 'objekt')
+  const [paketId, setPaketId] = useState<string>(leistungModus ? (teoPaket(leistungVorauswahl)?.id ?? '') : '')
+  const paket = teoPaket(paketId)
+  const nachObjekt: Schritt = leistungModus ? 'details' : 'bereich'
+  const [schritt, setSchritt] = useState<Schritt>(
+    leistungModus && !paketId ? 'leistung' : start ? nachObjekt : 'objekt',
+  )
   const [beschreibung, setBeschreibung] = useState('')
-  const [bereich, setBereich] = useState('')
+  const [bereich, setBereich] = useState(leistungModus ? (teoPaket(leistungVorauswahl)?.bereich ?? '') : '')
   const [einheit, setEinheit] = useState('')
   const einheitenHier = einheiten.filter((e) => e.objektId === objektId)
   const [dringend, setDringend] = useState(false)
@@ -45,9 +68,17 @@ export function NeuerVorgang({
   const [laeuft, starten] = useTransition()
   const objektName = objekte.find((o) => o.id === objektId)?.name ?? ''
 
+  const schritte: Schritt[] = [
+    ...(leistungModus ? (['leistung'] as Schritt[]) : []),
+    ...(objekte.length > 1 ? (['objekt'] as Schritt[]) : []),
+    ...(leistungModus ? [] : (['bereich'] as Schritt[])),
+    'details',
+  ]
+  const nr = schritte.indexOf(schritt) + 1
+
   function zurueck() {
-    if (schritt === 'details') setSchritt('bereich')
-    else if (schritt === 'bereich' && objekte.length > 1) setSchritt('objekt')
+    const i = schritte.indexOf(schritt)
+    if (i > 0) setSchritt(schritte[i - 1]!)
     else router.back()
   }
 
@@ -63,7 +94,8 @@ export function NeuerVorgang({
           return
         }
       }
-      const r = await vorgangAnlegen({ objektId, einheit, bereich, beschreibung, dringend, kontaktName, kontaktTelefon, fotos })
+      const text = paket ? [`Leistung: ${paket.titel}`, beschreibung.trim()].filter(Boolean).join('\n\n') : beschreibung
+      const r = await vorgangAnlegen({ objektId, einheit, bereich, beschreibung: text, dringend, kontaktName, kontaktTelefon, fotos })
       if (!r.ok) {
         setFehler(r.fehler)
         return
@@ -71,9 +103,6 @@ export function NeuerVorgang({
       router.push(fertigHref ?? (r.id ? `/arbeitsplatz/vorgaenge/${r.id}` : '/arbeitsplatz/vorgaenge'))
     })
   }
-
-  const schritte: Schritt[] = objekte.length > 1 ? ['objekt', 'bereich', 'details'] : ['bereich', 'details']
-  const nr = schritte.indexOf(schritt) + 1
 
   return (
     <div className="ap-schmal ap-melden">
@@ -85,6 +114,35 @@ export function NeuerVorgang({
           Schritt {nr} von {schritte.length}
         </span>
       </div>
+
+      {schritt === 'leistung' ? (
+        <>
+          <h1 className="ap-melden__frage">Welche Leistung?</h1>
+          <p className="ap-melden__unter">Ohne Preisliste: Wir melden uns mit einem Angebot für Ihr Haus.</p>
+          <div className="ap-melden__kacheln">
+            {TEO_PAKETE.map((p) => (
+              <MockBtn
+                key={p.id}
+                type="button"
+                className={p.id === paketId ? 'ap-melden__kachel is-an' : 'ap-melden__kachel'}
+                onClick={() => {
+                  setPaketId(p.id)
+                  setBereich(p.bereich)
+                  setSchritt(objekte.length > 1 && !start ? 'objekt' : 'details')
+                }}
+              >
+                <span className="ap-melden__icon" aria-hidden>
+                  <MockIcon ctx="default" n={PAKET_TABLER[p.icon]} size={20} />
+                </span>
+                <span className="ap-melden__text">
+                  <span className="ap-melden__label">{p.titel}</span>
+                  <span className="ap-melden__hint">{p.satz}</span>
+                </span>
+              </MockBtn>
+            ))}
+          </div>
+        </>
+      ) : null}
 
       {schritt === 'objekt' ? (
         <>
@@ -98,7 +156,7 @@ export function NeuerVorgang({
                 onClick={() => {
                   setObjektId(o.id)
                   setEinheit('')
-                  setSchritt('bereich')
+                  setSchritt(nachObjekt)
                 }}
               >
                 <span className="ap-melden__icon" aria-hidden>
@@ -145,17 +203,17 @@ export function NeuerVorgang({
 
       {schritt === 'details' ? (
         <>
-          <h1 className="ap-melden__frage">Was ist passiert?</h1>
+          <h1 className="ap-melden__frage">{paket ? paket.titel : 'Was ist passiert?'}</h1>
           <p className="ap-melden__unter">
-            {[objektName, MELDE_BEREICHE.find((b) => b.id === bereich)?.label].filter(Boolean).join(' · ')}
+            {[objektName, paket ? null : MELDE_BEREICHE.find((b) => b.id === bereich)?.label].filter(Boolean).join(' · ')}
           </p>
           <div className="ap-melden__felder">
-            <MockField label="Beschreibung" required full>
+            <MockField label={paket ? 'Notiz (optional)' : 'Beschreibung'} required={!paket} full>
               <MockTextarea
                 value={beschreibung}
                 onChange={(e) => setBeschreibung(e.target.value)}
                 rows={4}
-                placeholder="Was ist kaputt, seit wann, wo genau?"
+                placeholder={paket ? 'Was sollen wir wissen? Zum Beispiel Termin, Zugang oder Umfang.' : 'Was ist kaputt, seit wann, wo genau?'}
               />
             </MockField>
             {einheitenHier.length ? (
@@ -180,6 +238,7 @@ export function NeuerVorgang({
                 onChange={(e) => setDateien(Array.from(e.target.files ?? []).slice(0, MAX_FOTOS))}
               />
             </label>
+            {paket ? null : (
             <MockBtn
               type="button"
               className={dringend ? 'ap-melden__schalter is-an' : 'ap-melden__schalter'}
@@ -190,6 +249,7 @@ export function NeuerVorgang({
               <span className="ap-melden__label">Dringend</span>
               <span className="ap-melden__schalter-knopf" aria-hidden />
             </MockBtn>
+            )}
             <div className="ap-melden__zwei">
               <MockField label="Kontakt vor Ort">
                 <MockInput value={kontaktName} onChange={(e) => setKontaktName(e.target.value)} placeholder="Name" />
@@ -209,9 +269,9 @@ export function NeuerVorgang({
               kind="primary"
               type="button"
               onClick={absenden}
-              disabled={laeuft || !objektId || beschreibung.trim().length < 5}
+              disabled={laeuft || !objektId || (!paket && beschreibung.trim().length < 5)}
             >
-              {laeuft ? 'Wird gesendet …' : 'An TEO geben'}
+              {laeuft ? 'Wird gesendet …' : paket ? 'Anfragen' : 'An TEO geben'}
             </MockBtn>
           </div>
         </>

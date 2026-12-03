@@ -8,8 +8,8 @@ import { NeuerVorgang } from '@/teo/arbeitsplatz/vorgaenge/NeuerVorgang'
 
 export const metadata = { title: 'Neuer Vorgang' }
 
-export default async function NeuerVorgangSeite({ searchParams }: { searchParams: Promise<{ objekt?: string }> }) {
-  const { objekt } = await searchParams
+export default async function NeuerVorgangSeite({ searchParams }: { searchParams: Promise<{ objekt?: string; art?: string; leistung?: string }> }) {
+  const { objekt, art, leistung } = await searchParams
   const k = await ladeApKontext()
   if (!k) redirect('/portal/login')
   if (!darf(k.person, 'vorgang.anlegen')) redirect('/arbeitsplatz/vorgaenge')
@@ -21,6 +21,8 @@ export default async function NeuerVorgangSeite({ searchParams }: { searchParams
       objekte={objekte.map((o) => ({ id: o.id, name: o.name }))}
       einheiten={einheiten.map((e) => ({ objektId: e.objektId, bezeichnung: e.bezeichnung }))}
       vorauswahl={objekt ?? null}
+      leistungModus={art === 'leistung'}
+      leistungVorauswahl={leistung ?? null}
     />
   )
 }

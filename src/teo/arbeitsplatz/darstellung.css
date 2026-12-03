@@ -1,0 +1,200 @@
+/*
+ * TEO-Arbeitsplatz: Darstellung (03.12.2026) – Dunkelmodus und Liquid-Glass-Verhalten am Handy.
+ * Aktiv über <html data-theme="dark"> — gesetzt von shell/darstellung.ts (Konto-Menü: System · Hell · Dunkel).
+ * Erst die Farb-Variablen (Kit + Website-Look), dann die festen Weißflächen aus website-look.css und globals.css.
+ * Navy bleibt Markenfarbe für Flächen; Text wird hell. Primärknöpfe werden hell mit dunkler Schrift.
+ */
+
+/* ── Variablen ─────────────────────────────────────────── */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0d1520;
+  --bg-soft: #141e2c;
+  --card: #121b28;
+  --bg-mobile: #0a111a;
+  --card-mobile: #121b28;
+  --border: #233247;
+  --border-2: #233247;
+  --border-strong: #2e3f58;
+  --input-bg: #0f1824;
+  --input-border: #2e3f58;
+  --text: #e6edf5;
+  --text-2: #b3c1d3;
+  --text-3: #8797ad;
+  --text-4: #5f6f86;
+  --placeholder: #7b8ba1;
+  --gray-bg: #1a2534;
+  --gray-tx: #b3c1d3;
+  --green: #7cb3f0;
+  --green-dark: #e6edf5;
+  --green-50: #1a2b43;
+  --blue-bg: #15284a;
+  --blue-tx: #9cc4f3;
+  --yel-bg: #3a2d10;
+  --yel-tx: #f0c461;
+  --red-bg: #3e1b1f;
+  --red-tx: #f2a0a5;
+  --grn-bg: #13301f;
+  --grn-tx: #8dd3a5;
+  --overlay-scrim: rgba(0, 0, 0, 0.5);
+  --overlay-scrim-strong: rgba(0, 0, 0, 0.62);
+  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --sh-2: 0 10px 28px -10px rgba(0, 0, 0, 0.6);
+  --sh-3: 0 24px 60px -12px rgba(0, 0, 0, 0.7);
+  --sidebar-active-bg: #1a2b43;
+  --sidebar-active-fg: #e6edf5;
+  --icon-sidebar-active: #e6edf5;
+  --teo-icon-grau: #8797ad;
+  --teo-tiefe-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px -18px rgba(0, 0, 0, 0.6);
+  --teo-tiefe-2: 0 2px 6px rgba(0, 0, 0, 0.4), 0 16px 40px -12px rgba(0, 0, 0, 0.65);
+  --teo-tiefe-3: 0 24px 60px -16px rgba(0, 0, 0, 0.75);
+}
+:root[data-theme='dark'],
+:root[data-theme='dark'] .ap-wl {
+  --teo-navy: #e6edf5;
+  --teo-blau: #7cb3f0;
+  --teo-blau-bg: #172a45;
+  --teo-linie: #233247;
+  --teo-linie-fein: #1a2636;
+  --teo-text-2: #a9b8cb;
+  --teo-grund: #0a111a;
+  --teo-karte-schatten: 0 18px 44px -30px rgba(0, 0, 0, 0.8);
+}
+:root[data-theme='dark'] body { background: #0a111a; color: #e6edf5; }
+:root[data-theme='dark'] .ap-wl { color: #e6edf5; }
+
+/* ── Flächen (feste Weißtöne aus website-look.css) ─────── */
+:root[data-theme='dark'] .ap-wl .sidebar,
+:root[data-theme='dark'] .ap-wl .topbar,
+:root[data-theme='dark'] .ap-wl .tm-nav { background: #0d1520; }
+:root[data-theme='dark'] .ap-wl .page { background: #0a111a; }
+:root[data-theme='dark'] .ap-wl .card,
+:root[data-theme='dark'] .ap-wl .ueber-kpi,
+:root[data-theme='dark'] .ap-wl .tm-karte,
+:root[data-theme='dark'] .ap-wl .listcard > .list-row:not(.head) { background: #121b28; }
+:root[data-theme='dark'] .ap-wl .card .listcard > .list-row:not(.head) { background: transparent; }
+:root[data-theme='dark'] .ap-wl .list-row:hover,
+:root[data-theme='dark'] .ap-wl .sidebar-icon:hover { background: #172233; }
+:root[data-theme='dark'] .ap-wl .ap-kachel:hover { border-color: #3a5070; }
+
+/* Knöpfe, Chips, Reiter: Navy-Flächen werden hell, Schrift dunkel */
+:root[data-theme='dark'] .ap-wl .btn.primary,
+:root[data-theme='dark'] .ap-wl .chip.active,
+:root[data-theme='dark'] .ap-wl .listbar-chips .chip.active,
+:root[data-theme='dark'] .ap-wl .dshell-navitem[aria-selected='true'],
+:root[data-theme='dark'] .ap-wl .seg > .on { background: #e6edf5; border-color: #e6edf5; color: #0b1f3a; }
+:root[data-theme='dark'] .ap-wl .btn.primary .mock-icon { color: #0b1f3a; }
+:root[data-theme='dark'] .ap-wl .btn.primary:hover { background: #ffffff; border-color: #ffffff; }
+:root[data-theme='dark'] .ap-wl .btn.secondary,
+:root[data-theme='dark'] .ap-wl .chip,
+:root[data-theme='dark'] .ap-wl .listbar-chips .chip:not(.active),
+:root[data-theme='dark'] .ap-wl .dshell-navitem:not([aria-selected='true']),
+:root[data-theme='dark'] .ap-wl .tm-kopf__ab,
+:root[data-theme='dark'] .ap-melden__zurueck,
+:root[data-theme='dark'] .ap-schadenmail__knopf,
+:root[data-theme='dark'] .ap-schadenmail__icon { background: #121b28; }
+:root[data-theme='dark'] .ap-wl .listbar-chips .chip { box-shadow: none; }
+:root[data-theme='dark'] .ap-wl .btn.secondary { border-color: #3a5070; }
+
+/* Formulare */
+:root[data-theme='dark'] .ap-wl .input,
+:root[data-theme='dark'] .ap-wl input:not([type='checkbox']):not([type='radio']):not([type='file']),
+:root[data-theme='dark'] .ap-wl select,
+:root[data-theme='dark'] .ap-wl textarea { background: #0f1824; color: #e6edf5; border-color: #2e3f58; }
+
+/* Melde-Ablauf (Neue Anfrage / Leistung anfragen) */
+:root[data-theme='dark'] .ap-melden__kachel { background: #121b28 !important; color: #e6edf5; }
+:root[data-theme='dark'] .ap-melden__kachel.is-an { border-color: #7cb3f0 !important; }
+:root[data-theme='dark'] .ap-melden__schalter { background: #121b28 !important; }
+:root[data-theme='dark'] .ap-melden__icon { background: #172a45; color: #9cc4f3; }
+
+/* Info-Hinweis bleibt dunkel, mit feinem Rand */
+:root[data-theme='dark'] .ap-info__text { background: #1a2636; border: 1px solid #2e3f58; }
+
+/* ── Menüs, Blätter, Leiste unten (globals.css, Feinschliff 21.11.) ── */
+:root[data-theme='dark'][data-marke='teo'] .popover,
+:root[data-theme='dark'][data-marke='teo'] .teo-konto__menue,
+:root[data-theme='dark'] .confirm-popup,
+:root[data-theme='dark'] .mock-info-tip__panel,
+:root[data-theme='dark'] .action-busy__card { background: #162131 !important; border-color: #2a3a52 !important; color: #e6edf5; }
+:root[data-theme='dark'][data-marke='teo'] .popover .pop-item:hover,
+:root[data-theme='dark'][data-marke='teo'] .teo-konto__punkt:hover { background: #1f2d42 !important; }
+:root[data-theme='dark'][data-marke='teo'] .popover .pop-sep { background: #2a3a52; }
+:root[data-theme='dark'][data-marke='teo'] .popover .btn.danger.pop-item,
+:root[data-theme='dark'][data-marke='teo'] .popover .btn.danger.pop-item .mock-icon { color: #f2a0a5 !important; }
+:root[data-theme='dark'][data-marke='teo'] .editor-sheet { background: #121b28; color: #e6edf5; }
+:root[data-theme='dark'][data-marke='teo'] .editor-sheet__title { color: #e6edf5; }
+:root[data-theme='dark'][data-marke='teo'] .editor-sheet__icon-btn { background: #1f2d42 !important; color: #e6edf5; }
+:root[data-theme='dark'][data-marke='teo'] .editor-sheet-overlay { background: rgba(0, 0, 0, 0.55) !important; }
+:root[data-theme='dark'][data-marke='teo'] .ap-wl .bottomnav,
+:root[data-theme='dark'][data-marke='teo'] .ap-wl .tm-nav { background: rgba(13, 21, 32, 0.78) !important; border-color: #233247 !important; }
+:root[data-theme='dark'][data-marke='teo'] .ap-wl .bottomnav-item.active,
+:root[data-theme='dark'][data-marke='teo'] .ap-wl .tm-nav__punkt.is-aktiv { color: #e6edf5 !important; }
+:root[data-theme='dark'][data-marke='teo'] .ap-wl .bottomnav-item.active::before,
+:root[data-theme='dark'][data-marke='teo'] .ap-wl .tm-nav__punkt.is-aktiv { background: rgba(255, 255, 255, 0.09) !important; }
+
+/* Logo: dunkle Wortmarke → weiße Variante */
+:root[data-theme='dark'] .ap-wl .sidebar-logo img { content: url('/brand/teo/logo-wordmark-white.png'); }
+
+/* ── Umschalter im Konto-Menü (hell und dunkel) ───────── */
+.ap-darstellung { display: flex; flex-direction: column; gap: 8px; padding: 6px 10px 8px; }
+.ap-darstellung__titel { font-size: 13px; font-weight: 700; color: var(--text-3, #6a7c92); }
+.ap-darstellung__wahl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 3px; border-radius: 999px; background: var(--gray-bg, #edf0f4); }
+.ap-darstellung__knopf { height: 32px; border: 0; border-radius: 999px; background: transparent; color: var(--text-2, #4a5d75); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.ap-darstellung__knopf.is-an { background: var(--card, #fff); color: var(--text, #0b1f3a); box-shadow: 0 1px 3px rgba(11, 31, 58, 0.16); }
+:root[data-theme='dark'] .ap-darstellung__knopf.is-an { background: #2a3a52; box-shadow: none; }
+
+/* ── Liquid Glass am Handy (03.12.2026) ─────────────────── */
+@media (max-width: 767px) {
+  /* Leiste unten: beim Runterscrollen schmaler, ohne Beschriftung; beim Hochscrollen wieder voll */
+  .ap-wl .bottomnav { transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1), height 0.35s cubic-bezier(0.32, 0.72, 0, 1), left 0.35s cubic-bezier(0.32, 0.72, 0, 1), right 0.35s cubic-bezier(0.32, 0.72, 0, 1); }
+  .ap-wl .bottomnav-item__lbl { transition: opacity 0.2s ease, max-height 0.3s ease; max-height: 14px; }
+  .ap-wl.ap-kompakt .bottomnav { height: 46px; left: 48px; right: 48px; }
+  .ap-wl.ap-kompakt .bottomnav-item__lbl { opacity: 0; max-height: 0; }
+  /* Große Überschrift aus dem Blick → Seitenname erscheint klein in der Kopfzeile */
+  .ap-wl .main:has(.wl-kopf) .topbar-title-text { transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.32, 0.72, 0, 1); opacity: 0; transform: translateY(6px); }
+  .ap-wl.ap-titel-oben .main:has(.wl-kopf) .topbar-title-text { visibility: visible; opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap-wl .bottomnav,
+  .ap-wl .bottomnav-item__lbl,
+  .ap-wl .main:has(.wl-kopf) .topbar-title-text { transition: none; }
+}
+
+/* ── Nachzug nach Sichtprüfung (dunkel) ── */
+/* Runde Knöpfe oben: Glocke, „+“, Konto */
+:root[data-theme='dark'][data-marke='teo'] .ap-wl .portal-bell-trigger,
+:root[data-theme='dark'] .ap-wl .ap-neu-btn { background: #162131 !important; border: 1px solid #2a3a52 !important; color: #e6edf5 !important; }
+:root[data-theme='dark'] .ap-wl .ap-neu-btn.is-open { background: #1f2d42 !important; }
+:root[data-theme='dark'] .ap-avatar,
+:root[data-theme='dark'] .ap-wl .ap-avatar { background: #2a4a75; color: #ffffff; }
+/* Ladeskelett */
+:root[data-theme='dark'] .teo-skelett__karte { background: #121b28; border-color: #233247; }
+:root[data-theme='dark'] .teo-skelett__zeile { background: #1f2d42; }
+/* Cookie-Hinweis im Dunkelmodus */
+:root[data-theme='dark'][data-marke='teo'] {
+  --cc-ink: #e6edf5;
+  --cc-link: #7cb3f0;
+  --cc-text2: #a9b8cb;
+  --cc-hover: #1f2d42;
+  --cc-bg-soft: #121b28;
+}
+:root[data-theme='dark'] .cookie-consent-banner { background: rgba(13, 21, 32, 0.97); border-top-color: #233247; }
+:root[data-theme='dark'] .cookie-consent-btn--primary { background: #e6edf5; color: #0b1f3a; border-color: #e6edf5; }
+:root[data-theme='dark'] .cookie-consent-btn--outline,
+:root[data-theme='dark'] .cookie-consent-btn--equal,
+:root[data-theme='dark'] .cookie-consent-btn--ghost { background: transparent; color: #e6edf5; border-color: #3a5070; }
+/* Seitengrund und weicher Verlauf hinter der Leiste unten (globals.css) */
+:root[data-theme='dark'][data-marke='teo'] body.bg-background,
+:root[data-theme='dark'][data-marke='teo'] body:has(.ap-wl) { background-color: #0a111a; }
+@media (max-width: 1023px) {
+  :root[data-theme='dark'][data-marke='teo'] body:has(.ap-wl .bottomnav)::after { background: linear-gradient(to bottom, rgba(10, 17, 26, 0), rgba(10, 17, 26, 0.92) 55%); }
+}
+/* Menü-Einträge (globals.css setzt Navy fest) */
+:root[data-theme='dark'][data-marke='teo'] .popover .pop-item,
+:root[data-theme='dark'][data-marke='teo'] .teo-konto__punkt,
+:root[data-theme='dark'][data-marke='teo'] .popover .pop-item span { color: #e6edf5 !important; }
+:root[data-theme='dark'][data-marke='teo'] .popover .pop-item .mock-icon { color: #8797ad !important; }
+:root[data-theme='dark'] .pop-titel,
+:root[data-theme='dark'] .topbar-user-pop__email { color: #a9b8cb; }
+:root[data-theme='dark'] .topbar-user-pop__name { color: #e6edf5; }

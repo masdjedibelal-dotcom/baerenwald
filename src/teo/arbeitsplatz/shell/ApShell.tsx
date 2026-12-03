@@ -2,11 +2,12 @@
 
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { HvNotificationBell } from '@/components/org/HvNotificationBell'
 import { cn } from '@/lib/utils'
 import { MockBtn, MockIcon, MockPopover } from '@/teo/arbeitsplatz/kit'
+import { useDarstellung, type Darstellung } from '@/teo/arbeitsplatz/shell/darstellung'
 
 export type ApNavPunkt = { href: string; label: string; icon: string; zaehler?: number }
 
@@ -46,6 +47,30 @@ export function ApShell({
   const [neuMenu, setNeuMenu] = useState(false)
   const avatarRef = useRef<HTMLButtonElement>(null)
   const neuRef = useRef<HTMLButtonElement>(null)
+  const [darstellung, setDarstellung] = useDarstellung()
+  // iOS-Verhalten am Handy: Leiste unten wird beim Runterscrollen schmal, große Überschrift wandert klein in die Kopfzeile
+  const [kompakt, setKompakt] = useState(false)
+  const [titelOben, setTitelOben] = useState(false)
+  useEffect(() => {
+    let letzte = window.scrollY
+    const scroll = () => {
+      const y = window.scrollY
+      if (Math.abs(y - letzte) < 6) return
+      setKompakt(y > letzte && y > 80)
+      letzte = y
+    }
+    window.addEventListener('scroll', scroll, { passive: true })
+    return () => window.removeEventListener('scroll', scroll)
+  }, [])
+  useEffect(() => {
+    setKompakt(false)
+    setTitelOben(false)
+    const kopf = document.querySelector('.ap-wl .wl-kopf')
+    if (!kopf) return
+    const io = new IntersectionObserver(([e]) => setTitelOben(!e!.isIntersecting), { rootMargin: '-72px 0px 0px 0px' })
+    io.observe(kopf)
+    return () => io.disconnect()
+  }, [pfad])
   // Team steht am Handy nicht unten, sondern im Konto-Menü
   const teamPunkt = nav.find((n) => n.href === '/arbeitsplatz/team')
   const unten = nav.filter((n) => n.href !== '/arbeitsplatz/team')
@@ -55,7 +80,7 @@ export function ApShell({
     setMenu(false)
     const [ziel] = href.split('?')
     // Gleiche Seite: Blatt sofort öffnen (ohne Server-Runde)
-    if (ziel === pfad && href.includes('?')) window.history.replaceState(null, '', href)
+    if (ziel === pfad && href.includes('?neu=')) window.history.replaceState(null, '', href)
     else router.push(href)
   }
   const navAktiv = nav.find((n) => aktiv(n.href, pfad))
@@ -65,7 +90,7 @@ export function ApShell({
 
 
   return (
-    <div className="app ap-wl">
+    <div className={cn('app ap-wl', kompakt && 'ap-kompakt', titelOben && 'ap-titel-oben')}>
       <nav className="sidebar" aria-label="Hauptnavigation">
         <div className="sidebar-top">
           <Link href="/arbeitsplatz" className="sidebar-brand" title={orgName}>
@@ -179,6 +204,30 @@ export function ApShell({
                     <span>Einstellungen</span>
                   </MockBtn>
                 ) : null}
+                <div className="pop-sep" />
+                <div className="ap-darstellung">
+                  <span className="ap-darstellung__titel">Darstellung</span>
+                  <div className="ap-darstellung__wahl" role="radiogroup" aria-label="Darstellung">
+                    {(
+                      [
+                        ['system', 'System'],
+                        ['hell', 'Hell'],
+                        ['dunkel', 'Dunkel'],
+                      ] as Array<[Darstellung, string]>
+                    ).map(([w, l]) => (
+                      <button
+                        key={w}
+                        type="button"
+                        role="radio"
+                        aria-checked={darstellung === w}
+                        className={cn('ap-darstellung__knopf', darstellung === w && 'is-an')}
+                        onClick={() => setDarstellung(w)}
+                      >
+                        {l}
+                      </button>
+                    ))}
+                  </div>
+                </div>
                 <div className="pop-sep" />
                 <form action="/portal/auth/signout" method="post">
                   <MockBtn kind="danger" className="pop-item" type="submit">

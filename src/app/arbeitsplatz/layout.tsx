@@ -6,12 +6,14 @@ import '@/teo/arbeitsplatz/kit/crm.css'
 import '@/teo/arbeitsplatz/kit/utilities.css'
 import '@/teo/arbeitsplatz/arbeitsplatz.css'
 import '@/teo/website-look.css'
+import '@/teo/arbeitsplatz/darstellung.css'
 
 import { istTeo } from '@/lib/marke'
 import { createClient } from '@/lib/supabase/server'
 import { ladeApKontext } from '@/teo/arbeitsplatz/kontext'
 import { darf } from '@/teo/arbeitsplatz/rechte'
 import { ApShell, type ApCta, type ApNavPunkt } from '@/teo/arbeitsplatz/shell/ApShell'
+import { DARSTELLUNG_SKRIPT } from '@/teo/arbeitsplatz/shell/darstellung-skript'
 
 export const dynamic = 'force-dynamic'
 
@@ -46,12 +48,16 @@ export default async function ArbeitsplatzLayout({ children }: { children: React
   // „+“ oben rechts: Popover mit allem, was man anlegen kann (überall gleich)
   const ctas: ApCta[] = [
     ...(darf(person, 'vorgang.anlegen') ? [{ label: 'Neue Anfrage', href: '/arbeitsplatz/vorgaenge/neu', icon: 'message' }] : []),
+    ...(darf(person, 'vorgang.anlegen') ? [{ label: 'Leistung anfragen', href: '/arbeitsplatz/vorgaenge/neu?art=leistung', icon: 'clipboard-check' }] : []),
     ...(darf(person, 'objekte.bearbeiten') ? [{ label: 'Objekt', href: '/arbeitsplatz/objekte?neu=1', icon: 'building' }] : []),
     ...(darf(person, 'plaene.verwalten') ? [{ label: 'Plan', href: '/arbeitsplatz/plaene?neu=1', icon: 'checklist' }] : []),
     ...(darf(person, 'team.verwalten') ? [{ label: 'Person einladen', href: '/arbeitsplatz/team?neu=1', icon: 'user-plus' }] : []),
   ]
 
   return (
+    <>
+    {/* Darstellung (System/Hell/Dunkel) vor dem ersten Zeichnen setzen */}
+    <script dangerouslySetInnerHTML={{ __html: DARSTELLUNG_SKRIPT }} />
     <ApShell
       ctas={ctas}
       orgName={org.name}
@@ -62,5 +68,6 @@ export default async function ArbeitsplatzLayout({ children }: { children: React
     >
       {children}
     </ApShell>
+    </>
   )
 }
