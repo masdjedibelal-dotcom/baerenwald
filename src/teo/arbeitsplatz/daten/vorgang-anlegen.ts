@@ -4,6 +4,7 @@ import { logDbError } from '@/lib/errors/log-db-error'
 import { isMeldeBereichId, meldeBereichToFunnelBereiche } from '@/lib/org/melde-bereiche'
 import { supabaseAdmin } from '@/lib/supabase'
 import type { ApKontext } from '@/teo/arbeitsplatz/kontext'
+import { teoPaket } from '@/teo/leistungen/pakete'
 
 export type NeuerVorgang = {
   objektId: string
@@ -16,6 +17,8 @@ export type NeuerVorgang = {
   /** Schadenbereich (gleiche Liste wie Mieter-Meldung) — optional */
   bereich?: string
   fotos?: string[]
+  /** Angefragte Leistung (teo/leistungen/pakete.ts), z. B. „objekt-check“ */
+  leistung?: string
 }
 
 /**
@@ -41,6 +44,7 @@ export async function legeVorgangAn(k: ApKontext, v: NeuerVorgang): Promise<{ ok
   const kontakt = { name: v.kontaktName?.trim() || null, telefon: v.kontaktTelefon?.trim() || null }
   const kanal = direktAnTeo ? 'hv_direkt' : 'hv_melder_link'
   const bereich = v.bereich && isMeldeBereichId(v.bereich) ? v.bereich : null
+  const paket = teoPaket(v.leistung)
   const { persistLead } = await import('@/lib/lead/persist-lead')
   const r = await persistLead({
     kunde_id: k.org.id,
@@ -70,7 +74,7 @@ export async function legeVorgangAn(k: ApKontext, v: NeuerVorgang): Promise<{ ok
     notizen: [beschreibung, kontakt.name || kontakt.telefon ? `Kontakt vor Ort: ${[kontakt.name, kontakt.telefon].filter(Boolean).join(', ')}` : null]
       .filter(Boolean)
       .join('\n\n'),
-    funnel_daten: { quelle: kanal, beschreibung, fotos, kontakt_vor_ort: kontakt, ...(bereich ? { melde_bereich: bereich } : {}), ...(objekt.ort ? { ort: String(objekt.ort) } : {}) },
+    funnel_daten: { quelle: kanal, beschreibung, fotos, kontakt_vor_ort: kontakt, ...(bereich ? { melde_bereich: bereich } : {}), ...(paket ? { leistung: paket.id, leistung_titel: paket.titel, vorhaben: paket.titel } : {}), ...(objekt.ort ? { ort: String(objekt.ort) } : {}) },
     funnel_quelle: kanal,
   })
   if (!r.ok) {

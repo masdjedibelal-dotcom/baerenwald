@@ -12,6 +12,7 @@ import {
   teoBereiche,
 } from "@/lib/funnel/teo-anfrage";
 import { persistLead } from "@/lib/lead/persist-lead";
+import { teoPaket } from "@/teo/leistungen/pakete";
 import { istTeo } from "@/lib/marke";
 import { checkRateLimit } from "@/lib/rate-limit";
 
@@ -74,6 +75,7 @@ export async function submitTeoAnfrageAction(
   const verwaltung = bewohner ? (d.verwaltung ?? "").trim().slice(0, 200) || null : null;
   const zeitraum = d.fall === "schaden" ? TEO_DRINGLICHKEIT.find((x) => x.id === d.dringlichkeit)?.zeitraum ?? null : d.start || null;
 
+  const leistung = teoPaket(d.leistung);
   const res = await persistLead({
     name,
     email: email || undefined,
@@ -110,6 +112,7 @@ export async function submitTeoAnfrageAction(
         d.fall === "kennenlernen" ? { objekte: d.objekteAnzahl.trim() || null, einheiten: d.einheitenGesamt.trim() || null } : null,
       firma,
       bewohner: bewohner ? { rolle: d.bewohnerRolle, verwaltung } : null,
+      ...(leistung ? { leistung: leistung.id, leistung_titel: leistung.titel, vorhaben: leistung.titel } : {}),
       ort: d.ort.trim() || null,
       fotos,
     },

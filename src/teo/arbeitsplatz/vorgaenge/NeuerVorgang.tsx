@@ -95,7 +95,7 @@ export function NeuerVorgang({
         }
       }
       const text = paket ? [`Leistung: ${paket.titel}`, beschreibung.trim()].filter(Boolean).join('\n\n') : beschreibung
-      const r = await vorgangAnlegen({ objektId, einheit, bereich, beschreibung: text, dringend, kontaktName, kontaktTelefon, fotos })
+      const r = await vorgangAnlegen({ objektId, einheit, bereich, beschreibung: text, dringend, kontaktName, kontaktTelefon, fotos, ...(paket ? { leistung: paket.id } : {}) })
       if (!r.ok) {
         setFehler(r.fehler)
         return

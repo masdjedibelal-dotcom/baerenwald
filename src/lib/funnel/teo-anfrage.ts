@@ -142,6 +142,8 @@ export type TeoAnfrageDaten = {
   bewohnerRolle?: TeoBewohnerRolle | "";
   /** Name der Hausverwaltung, optional (Lead für uns) */
   verwaltung?: string;
+  /** Leistung aus der Kachel auf der Startseite (teo/leistungen/pakete.ts) */
+  leistung?: string;
 };
 
 const label = (liste: Option[], ids: string[]) => ids.map((i) => liste.find((x) => x.id === i)?.label).filter(Boolean) as string[];

@@ -38,6 +38,7 @@ export function TeoKontakt() {
   const [plz, setPlz] = useState("");
   const [ort, setOrt] = useState("");
   const [thema, setThema] = useState<string | null>(null);
+  const [leistungId, setLeistungId] = useState<string | null>(null);
   const [datenschutz, setDatenschutz] = useState(false);
   const [dsFehler, setDsFehler] = useState(false);
   const [fehler, setFehler] = useState<string | null>(null);
@@ -49,7 +50,10 @@ export function TeoKontakt() {
     const sit = TEO_SITUATIONEN.find((x) => x.id === id);
     const paket = teoPaket(new URLSearchParams(window.location.search).get("l"));
     if (sit) setThema(sit.label);
-    else if (paket) setThema(paket.titel);
+    else if (paket) {
+      setThema(paket.titel);
+      setLeistungId(paket.id);
+    }
     if (!gestartet.current) {
       gestartet.current = true;
       track.teoAnfrageStart(sit?.id ?? (paket ? `leistung:${paket.id}` : "direkt"));
@@ -105,6 +109,7 @@ export function TeoKontakt() {
         datenschutz,
         sitzung: neueFotoSitzung(),
         fotos: [],
+        ...(leistungId && thema ? { leistung: leistungId } : {}),
       });
       if (!res.ok) {
         setStatus("idle");
@@ -176,7 +181,7 @@ export function TeoKontakt() {
             {thema ? (
               <p className="ta-vorwahl">
                 <span>{thema}</span>
-                <button type="button" onClick={() => setThema(null)}>
+                <button type="button" onClick={() => { setThema(null); setLeistungId(null); }}>
                   entfernen
                 </button>
               </p>
