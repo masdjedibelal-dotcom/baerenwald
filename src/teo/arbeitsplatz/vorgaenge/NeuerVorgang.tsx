@@ -28,7 +28,7 @@ type Schritt = 'leistung' | 'objekt' | 'bereich' | 'details'
 /**
  * Neue Anfrage — geführt wie die Mieter-Meldung: Objekt → Was ist betroffen? → Beschreibung & Fotos.
  * Jeder Schritt eine Frage, Kacheln zum Antippen, unten ein Knopf.
- * Mit `leistungModus`: Leistung anfragen (Objekt-Check, Winterdienst …) → Haus → Notiz; ohne Preis, landet als Anfrage.
+ * Mit `leistungModus`: Leistung anfragen (Objektbegehung, Winterdienst …) → Haus → Notiz; ohne Preis, landet als Anfrage.
  */
 export function NeuerVorgang({
   objekte,

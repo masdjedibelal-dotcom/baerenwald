@@ -22,7 +22,7 @@ export type TeoPaket = {
 };
 
 export const TEO_PAKETE: TeoPaket[] = [
-  { id: "objekt-check", titel: "Objekt-Check", satz: "Wir sehen uns das Haus an und sagen Ihnen, was ansteht. Zum Kennenlernen kostenlos.", icon: "search-check", bereich: "sonstiges" },
+  { id: "objekt-check", titel: "Objektbegehung", satz: "Wir gehen mit Ihnen durchs Haus und beraten Sie, was sich reparieren oder verbessern lässt. Zum Kennenlernen kostenlos.", icon: "search-check", bereich: "sonstiges" },
   { id: "schaden", titel: "Schaden beheben", satz: "Vom Rohrbruch bis zum Heizungsausfall, mit Fotos und Unterlagen für die Versicherung.", icon: "droplets", bereich: "sanitaer" },
   { id: "kleinreparatur", titel: "Kleinreparaturen", satz: "Klingel, Tür, Licht: schnell erledigt, ohne viele Anrufe.", icon: "wrench", bereich: "sonstiges" },
   { id: "wohnungswechsel", titel: "Wohnungswechsel", satz: "Übergabe, Malern, Reparaturen, damit die Wohnung wieder vermietet werden kann.", icon: "key-round", bereich: "maler" },
