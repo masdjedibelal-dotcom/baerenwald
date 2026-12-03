@@ -11,6 +11,7 @@ import { TeoLogo } from "@/components/teo/TeoRahmen";
 import { TEO_USPS } from "@/components/teo/teo-usps";
 import { track } from "@/lib/analytics";
 import { neueFotoSitzung } from "@/lib/funnel/fotos-hochladen";
+import { teoPaket } from "@/teo/leistungen/pakete";
 import { TEO_ABSENDER, TEO_BEWOHNER_ROLLEN, TEO_SITUATIONEN, type TeoAnfrageDaten, type TeoBewohnerRolle } from "@/lib/funnel/teo-anfrage";
 import { cn } from "@/lib/utils";
 
@@ -46,10 +47,12 @@ export function TeoKontakt() {
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get("s");
     const sit = TEO_SITUATIONEN.find((x) => x.id === id);
+    const paket = teoPaket(new URLSearchParams(window.location.search).get("l"));
     if (sit) setThema(sit.label);
+    else if (paket) setThema(paket.titel);
     if (!gestartet.current) {
       gestartet.current = true;
-      track.teoAnfrageStart(sit?.id ?? "direkt");
+      track.teoAnfrageStart(sit?.id ?? (paket ? `leistung:${paket.id}` : "direkt"));
       track.teoAnfrageSchritt(1, "Kontakt");
     }
   }, []);

@@ -2040,3 +2040,31 @@
 .ts-leistungen-links { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .ts-leistungen-links a { padding: 8px 16px; border-radius: var(--r-pill, 999px); border: 1px solid var(--teo-linie); background: #fff; color: var(--teo-blau); font-size: 15px; font-weight: 650; text-decoration: none; }
 @media (hover: hover) { .ts-leistungen-links a:hover { border-color: var(--teo-blau); } }
+
+/* ── Leistungen für Verwaltungen (Kacheln → Kontaktformular mit Thema) ── */
+.teo-site .ts-pakete__titel { margin: 48px 0 18px; text-align: center; font-size: 22px; font-weight: 750; letter-spacing: -0.02em; color: var(--teo-navy); }
+.ts-pakete { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 720px) { .ts-pakete { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1080px) { .ts-pakete { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ts-pakete__kachel { height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 18px 18px 16px; border: 1px solid var(--teo-linie); border-radius: 18px; background: #fff; color: var(--teo-navy); text-decoration: none; transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+@media (hover: hover) { .ts-pakete__kachel:hover { border-color: var(--teo-blau); box-shadow: 0 10px 30px -18px rgba(11, 31, 58, .35); transform: translateY(-1px); } }
+.ts-pakete__icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #eaf0f8; color: var(--teo-blau); }
+.ts-pakete__text { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.ts-pakete__text strong { font-size: 17px; font-weight: 750; letter-spacing: -0.01em; }
+.ts-pakete__text span { font-size: 15px; line-height: 1.45; color: var(--teo-text-2); }
+.ts-pakete__mehr { font-size: 14px; font-weight: 700; color: var(--teo-blau); }
+.ts-pakete__mehr::after { content: " →"; }
+.teo-site .ts-pakete__hinweis { margin-top: 14px; text-align: center; font-size: 14px; color: var(--teo-text-2); }
+@media (min-width: 720px) { .ts-pakete__breit { grid-column: span 2; } }
+.ts-pakete__breit .ts-pakete__kachel { background: linear-gradient(135deg, #eaf0f8 0%, #fff 70%); border-color: #cfdcec; }
+.ts-pakete__breit .ts-pakete__icon { background: var(--teo-navy); color: #fff; }
+.ts-pakete__breit .ts-pakete__text strong { font-size: 19px; }
+@media (max-width: 719px) {
+  .ts-pakete { gap: 8px; }
+  .ts-pakete__kachel { flex-direction: row; align-items: center; gap: 14px; padding: 14px 14px 14px 14px; border-radius: 16px; }
+  .ts-pakete__icon { flex: 0 0 40px; }
+  .ts-pakete__text strong, .ts-pakete__breit .ts-pakete__text strong { font-size: 16px; }
+  .ts-pakete__text span { font-size: 14px; line-height: 1.4; }
+  .ts-pakete__mehr { font-size: 0; }
+  .ts-pakete__mehr::after { content: "›"; font-size: 24px; font-weight: 500; color: var(--teo-text-3, #6a7c92); }
+}

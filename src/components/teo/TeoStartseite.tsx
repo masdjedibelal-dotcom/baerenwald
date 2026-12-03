@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   Briefcase,
+  CalendarCheck,
   Building,
   CalendarClock,
   Check,
@@ -13,7 +14,9 @@ import {
   PaintRoller,
   Repeat,
   ReceiptText,
+  SearchCheck,
   ShieldCheck,
+  Sparkles,
   Snowflake,
   Wrench,
   X,
@@ -31,6 +34,7 @@ import { TEO_SITUATIONEN } from "@/lib/funnel/teo-anfrage";
 import { RATGEBER_PFAD, ratgeberArtikel, type RatgeberArtikel } from "@/teo/ratgeber/artikel";
 import { TeoRatgeberKarte } from "@/teo/ratgeber/TeoRatgeber";
 import { leistungPfad, TEO_LEISTUNGEN } from "@/teo/leistungen/leistungen";
+import { TEO_PAKETE, type TeoPaket } from "@/teo/leistungen/pakete";
 import { SITE_CONFIG } from "@/lib/config";
 import { MARKE } from "@/lib/marke";
 
@@ -89,6 +93,17 @@ const BETEILIGTE = [
   { foto: "rolle-hausmeister", quelle: null, icon: Wrench, titel: "Handwerker & Hausmeister", text: "Auftrag, Termin und Fotos auf dem Handy. Hausmeister haken ihre Rundgänge ab.", alt: "Illustration: Hausmeister mit Klemmbrett im Innenhof" },
   { foto: "hero-eigentuemer", quelle: null, icon: Building, titel: "Eigentümer", text: "Sehen, was im Haus passiert, mit den Kosten je Haus.", alt: "Illustration: Eigentümerin zuhause mit dem Handy" },
 ] as const;
+
+/** Icons der Leistungs-Kacheln (eine Liste mit dem Arbeitsplatz: teo/leistungen/pakete.ts) */
+const PAKET_ICON: Record<TeoPaket["icon"], LucideIcon> = {
+  "search-check": SearchCheck,
+  droplets: Droplets,
+  wrench: Wrench,
+  "key-round": KeyRound,
+  "calendar-check": CalendarCheck,
+  sparkles: Sparkles,
+  snowflake: Snowflake,
+};
 
 /** Icons der Pillen „Was ist bei Ihnen gerade los?“ (erscheinen beim Drüberfahren) */
 const SITUATION_ICON: Record<string, LucideIcon> = {
@@ -249,6 +264,27 @@ export function TeoStartseite() {
               </li>
             ))}
           </ul>
+          <h3 className="ts-pakete__titel">Unsere Leistungen für Verwaltungen</h3>
+          <ul className="ts-pakete">
+            {TEO_PAKETE.map((pk) => {
+              const Icon = PAKET_ICON[pk.icon];
+              return (
+                <li key={pk.id} className={pk.id === "objekt-check" ? "ts-pakete__breit" : undefined}>
+                  <Link href={`${TEO_LINK_ANFRAGE}?l=${pk.id}`} className="ts-pakete__kachel">
+                    <span className="ts-pakete__icon" aria-hidden="true">
+                      <Icon size={20} strokeWidth={2} />
+                    </span>
+                    <span className="ts-pakete__text">
+                      <strong>{pk.titel}</strong>
+                      <span>{pk.satz}</span>
+                    </span>
+                    <span className="ts-pakete__mehr">Anfragen</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="ts-pakete__hinweis">Ohne Preisliste: Wir melden uns mit einem Angebot für Ihr Haus.</p>
           <nav className="ts-leistungen-links" aria-label="Leistungen im Detail">
             {TEO_LEISTUNGEN.map((l) => (
               <Link key={l.slug} href={leistungPfad(l.slug)}>
