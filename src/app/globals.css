@@ -7360,7 +7360,7 @@ select {
 /* Zurück im Melde-Ablauf: weiße Pille mit Rand statt Beige */
 :root[data-marke="teo"] .funnel-back-btn { background: #ffffff !important; border: 1px solid #dce4ee !important; color: #0b1f3a !important; border-radius: 999px; }
 /* Grüne Bärenwald-Bilder (public/icons/*.svg) in TEO-Blau einfärben — überall in Melde-Abläufen */
-:root[data-marke="teo"] img[src*="/icons/"] {
+:root[data-marke="teo"] img[src*="/icons/"]:not([src*="/brand/teo/"]) {
   filter: brightness(0) saturate(100%) invert(29%) sepia(83%) saturate(1500%) hue-rotate(196deg) brightness(91%) contrast(90%);
 }
 
