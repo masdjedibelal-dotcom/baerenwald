@@ -180,7 +180,7 @@ export function TeoStartseite() {
               Handwerk <span className="ts-hero__ganz">aus einer Hand.</span>
             </span> <span className="ts-hero__zeile ts-hero__zeile--klein ts-blau">Für Verwaltungen in München.</span>
           </h1>
-          <p className="ts-hero__satz">Ob Rohrbruch, Heizungsausfall, Badsanierung, Hausmeister oder Winterdienst: Sie geben uns den Fall, wir schicken den passenden Betrieb und kümmern uns bis zur Rechnung. Jeden Schritt sehen Sie im Portal, mit Fotos, Angebot und Rechnung.</p>
+          <p className="ts-hero__satz">Ob Rohrbruch, Heizungsausfall, Badsanierung, Hausmeister oder Winterdienst: Sie geben uns den Fall, wir schicken den passenden Betrieb und kümmern uns, bis die Arbeit erledigt ist. Jeden Schritt sehen Sie im Portal, mit Fotos, Angebot und Rechnung.</p>
           <div className="teo-aktionen ts-zentriert">
             <Link href={TEO_LINK_ANFRAGE} className="teo-btn">
               Kontakt aufnehmen
