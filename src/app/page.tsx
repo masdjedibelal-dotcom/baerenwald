@@ -20,7 +20,7 @@ const description =
 
 const teoTitle = `Handwerker und Generalunternehmer für Hausverwaltungen in München | ${MARKE.nameLang}`;
 const teoDescription =
-  "teo ist Handwerksbetrieb und Generalunternehmer für Hausverwaltungen in München: alle Gewerke von der Reparatur bis zur Sanierung, ein Vertragspartner, eine Rechnung, zum Preis eines Fachbetriebs.";
+  "Servus TEO ist Handwerksbetrieb und Generalunternehmer für Hausverwaltungen in München: alle Gewerke von der Reparatur bis zur Sanierung, ein Vertragspartner, eine Rechnung, zum Preis eines Fachbetriebs.";
 
 export async function generateMetadata(): Promise<Metadata> {
   if (istTeo) {
