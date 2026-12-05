@@ -233,3 +233,51 @@ export function articleSchema(input: {
     },
   };
 }
+
+/**
+ * Servus TEO: Firmenangaben für Google (HomeAndConstructionBusiness), siteweit im Root-Layout.
+ * `sameAs` ergänzen, sobald Google-Unternehmensprofil, LinkedIn usw. angelegt sind.
+ */
+export const TEO_PROFILE: string[] = [];
+
+export function teoLocalBusinessSchema(leistungen: string[]): Record<string, unknown> {
+  return {
+    "@context": JSON_LD_CONTEXT,
+    "@type": "HomeAndConstructionBusiness",
+    name: "Servus TEO",
+    description:
+      "Handwerksservice für Hausverwaltungen in und rund um München: Reparaturen, Instandhaltung, Hausmeister, Reinigung und Winterdienst aus einer Hand, mit digitaler Plattform für Meldungen, Freigaben und Fotos.",
+    url: "https://servus-teo.de",
+    logo: "https://servus-teo.de/brand/teo/logo-wordmark.png",
+    telephone: "+498980929405",
+    email: "info@servus-teo.de",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Seitzstraße 15",
+      addressLocality: "München",
+      addressRegion: "Bayern",
+      postalCode: "80538",
+      addressCountry: "DE",
+    },
+    areaServed: {
+      "@type": "GeoCircle",
+      geoMidpoint: { "@type": "GeoCoordinates", latitude: 48.1351, longitude: 11.582 },
+      geoRadius: "40000",
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "08:00",
+        closes: "18:00",
+      },
+    ],
+    knowsAbout: ["Hausverwaltung", "WEG-Verwaltung", "Instandhaltung", "Wasserschaden", "Hausmeisterdienst", "Winterdienst"],
+    ...(TEO_PROFILE.length ? { sameAs: TEO_PROFILE } : {}),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Leistungen für Hausverwaltungen",
+      itemListElement: leistungen.map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
+    },
+  };
+}

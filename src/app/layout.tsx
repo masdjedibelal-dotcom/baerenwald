@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { CSSProperties } from "react";
 import { Literata, Lora, Manrope, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { JsonLdLocalBusiness } from "@/components/JsonLd";
+import { JsonLdLocalBusiness, JsonLdTeoBusiness } from "@/components/JsonLd";
 import { PortalToaster } from "@/components/shared/PortalToaster";
 import { OG_IMAGE, SITE_CONFIG } from "@/lib/config";
 import { istTeo, MARKE, MARKE_ID } from "@/lib/marke";
@@ -155,7 +155,7 @@ requestAnimationFrame(function () {
           }}
         />
         <PHProvider>
-          {MARKE.marketingSeite ? <JsonLdLocalBusiness /> : null}
+          {MARKE.marketingSeite ? <JsonLdLocalBusiness /> : istTeo ? <JsonLdTeoBusiness /> : null}
           <PortalToaster />
           {children}
         </PHProvider>
