@@ -61,7 +61,7 @@ const MIT_TEO = [
 const VORTEILE = [
   { icon: Network, bild: "netzwerk", titel: "Eigene Handwerker und Partnernetz", text: "Vieles machen wir selbst. Für alles andere haben wir geprüfte Betriebe in München." },
   { icon: ShieldCheck, bild: "schild", titel: "Gewährleistung durch uns", text: "Ihr Vertragspartner sind immer wir. Wir nehmen jede Arbeit ab. Kommt ein Schaden wieder, reicht ein Klick auf „Wieder aufgetreten“." },
-  { icon: ReceiptText, bild: "rechnung", titel: "Kein Aufschlag", text: "Sie zahlen den Preis eines Fachbetriebs. Für die Koordination berechnen wir nichts extra." },
+  { icon: ReceiptText, bild: "rechnung", titel: "Keine Gebühren, kein Aufschlag", text: "Sie zahlen den Preis eines Fachbetriebs. Für die Koordination berechnen wir nichts extra." },
 ] as const;
 
 /** Alles zum Haus an einer Stelle (Funktionen des Arbeitsplatzes). */
@@ -74,7 +74,7 @@ const HAUS = [
 
 /** So starten wir: drei Schritte für eine neue Verwaltung. */
 const START = [
-  { titel: "Kurzes Gespräch", text: "Wir lernen Ihre Häuser kennen und klären, was Sie abgeben möchten." },
+  { titel: "Kostenloses Gespräch", text: "Bei Ihnen oder am Telefon. Wir lernen Ihre Häuser kennen und klären, was Sie abgeben möchten." },
   { titel: "Häuser und Grenze anlegen", text: "Wir legen Ihre Objekte an und je Haus den Betrag, bis zu dem wir direkt beauftragen." },
   { titel: "Erster Auftrag", text: "Per E-Mail oder im Portal. Ab dann läuft es." },
 ] as const;
@@ -176,11 +176,11 @@ export function TeoStartseite() {
         </div>
         <div className="teo-innen ts-hero__kopf">
           <h1>
-            <span className="ts-hero__zeile">
-              Handwerk <span className="ts-hero__ganz">aus einer Hand.</span>
-            </span> <span className="ts-hero__zeile ts-hero__zeile--klein ts-blau">Für Verwaltungen in München.</span>
+            <span className="ts-hero__zeile">Ihr Handwerksservice</span>{" "}
+            <span className="ts-hero__zeile ts-hero__zeile--lang ts-blau">für Hausverwaltungen.</span>{" "}
+            <span className="ts-hero__zeile ts-hero__zeile--klein">In und rund um München.</span>
           </h1>
-          <p className="ts-hero__satz">Ob Rohrbruch, Heizungsausfall, Badsanierung, Hausmeister oder Winterdienst: Sie geben uns den Fall, wir schicken den passenden Betrieb und kümmern uns, bis die Arbeit erledigt ist. Jeden Schritt sehen Sie im Portal, mit Fotos, Angebot und Rechnung.</p>
+          <p className="ts-hero__satz">Sie geben einen Schaden einmal an uns weiter. Um alles Weitere kümmern wir uns, vom Termin mit dem Mieter bis zur Abnahme. Den Stand sehen Sie jederzeit im Portal.</p>
           <div className="teo-aktionen ts-zentriert">
             <Link href={TEO_LINK_ANFRAGE} className="teo-btn">
               Kontakt aufnehmen
@@ -216,7 +216,7 @@ export function TeoStartseite() {
       <section className="ts-abschnitt" id="problem">
         <div className="teo-innen">
           <h2 className="ts-zentriert-text ts-zweizeilig">
-            <span>Jeder Schaden kostet Sie Stunden.</span> <span className="ts-blau">Die nehmen wir Ihnen ab.</span>
+            <span>Weniger Zeit für Handwerker.</span> <span className="ts-blau">Mehr Zeit für die Verwaltung.</span>
           </h2>
           <div className="ts-vorher">
             <div className="ts-vorher__karte">
@@ -398,6 +398,9 @@ export function TeoStartseite() {
               </li>
             ))}
           </ol>
+          <p className="ts-kosten__zeile">
+            Für Sie ändert sich nichts, was Sie nicht wollen. Ihre Handwerker und Systeme bleiben. Sie können mit einem Auftrag oder einem Objekt anfangen.
+          </p>
           <div className="ts-einstieg">
             <h3 className="ts-einstieg__frage">Was ist bei Ihnen gerade los?</h3>
             <ul className="ts-einstieg__liste">

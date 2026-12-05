@@ -997,6 +997,8 @@
 .ts-hero h1 { font-size: clamp(36px, 6.4vw, 84px); }
 .ts-hero__ganz { white-space: nowrap; }
 /* Zweite Zeile (Zielgruppe) kleiner, damit „Alle Gewerke. Ein Betrieb.“ führt */
+.ts-hero__zeile--lang { white-space: nowrap; }
+@media (max-width: 520px) { .ts-hero__zeile--lang { font-size: 0.8em; } }
 .ts-hero__zeile--klein { margin-top: 0.18em; font-size: 0.56em; letter-spacing: -0.025em; }
 .teo-site .ts-hero__satz { max-width: 54ch; }
 @media (max-width: 480px) {
