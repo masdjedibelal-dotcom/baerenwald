@@ -238,7 +238,9 @@ export function articleSchema(input: {
  * Servus TEO: Firmenangaben für Google (HomeAndConstructionBusiness), siteweit im Root-Layout.
  * `sameAs` ergänzen, sobald Google-Unternehmensprofil, LinkedIn usw. angelegt sind.
  */
-export const TEO_PROFILE: string[] = [];
+export const TEO_PROFILE: string[] = [
+  "https://www.facebook.com/profile.php?id=61597345976754",
+];
 
 export function teoLocalBusinessSchema(leistungen: string[]): Record<string, unknown> {
   return {

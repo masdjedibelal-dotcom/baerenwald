@@ -6,6 +6,16 @@ import { TeoScrollKopf } from "@/components/teo/TeoScrollKopf";
 import { CookieSettingsLink } from "@/components/consent/CookieSettingsLink";
 import { SITE_CONFIG } from "@/lib/config";
 import { MARKE } from "@/lib/marke";
+import { TEO_PROFILE } from "@/lib/schema";
+
+/** Anzeigename eines Profil-Links im Fuß */
+function profilName(url: string): string {
+  if (url.includes("facebook.")) return "Facebook";
+  if (url.includes("instagram.")) return "Instagram";
+  if (url.includes("linkedin.")) return "LinkedIn";
+  if (url.includes("google") || url.includes("g.page")) return "Google";
+  return new URL(url).hostname.replace(/^www\./, "");
+}
 
 import "@/app/teo-landing.css";
 
@@ -64,6 +74,18 @@ function TeoFuss() {
             <br />
             <a href={SITE_CONFIG.phoneHref}>{f.telefon}</a> · <a href={`mailto:${f.email}`}>{f.email}</a>
           </p>
+          {TEO_PROFILE.length ? (
+            <p className="teo-fuss__adresse">
+              {TEO_PROFILE.map((url, i) => (
+                <span key={url}>
+                  {i > 0 ? " · " : null}
+                  <a href={url} target="_blank" rel="noopener noreferrer">
+                    {profilName(url)}
+                  </a>
+                </span>
+              ))}
+            </p>
+          ) : null}
         </div>
         <nav className="teo-fuss__links teo-fuss__links--seite" aria-label="Fußzeile">
           <Link href="/#leistungen">Leistungen</Link>
