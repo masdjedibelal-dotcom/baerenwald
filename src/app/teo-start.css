@@ -1854,6 +1854,66 @@
   .ts-app__leiste span { width: 7px; height: 7px; }
 }
 
+/* Ablauf: Schritte stapeln sich beim Scrollen wie Karten (nur breite Bildschirme) */
+@media (min-width: 900px) {
+  .ts-ablauf .ts-app { gap: 40px; }
+  .ts-ablauf .ts-app__schritt {
+    position: sticky;
+    top: calc(96px + var(--i, 0) * 20px);
+    padding: 40px 48px;
+    background: #fff;
+    border: 1px solid var(--ts-linie);
+    border-radius: 28px;
+    box-shadow: 0 -12px 48px -32px rgba(11, 31, 58, 0.4);
+  }
+}
+
+/* Ein Satz, der sich beim Lesen füllt */
+.ts-abschnitt--satz { padding-block: 96px; }
+.teo-site .ts-wortsatz {
+  view-timeline-name: --wortsatz;
+  max-width: 21ch;
+  margin: 0 auto;
+  text-align: center;
+  font-size: clamp(30px, 4.6vw, 58px);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--teo-navy);
+  text-wrap: balance;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ts-wortsatz span {
+      animation: ts-wort linear both;
+      animation-timeline: --wortsatz;
+      animation-range: cover calc(18% + var(--w) * 30% / var(--n)) cover calc(24% + var(--w) * 30% / var(--n));
+    }
+  }
+}
+@keyframes ts-wort {
+  from { color: #c9d3df; }
+  to { color: var(--teo-navy); }
+}
+
+/* Illustrationen öffnen sich beim Hineinscrollen (Ausschnitt wird größer, Bild zoomt leicht zurück).
+   overflow: clip statt hidden, sonst misst die Zeitleiste am Bildrahmen statt am Fenster. */
+.teo-site .ts-foto, .teo-site .ts-ende { overflow: clip; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ts-abschnitt .ts-foto img,
+    .ts-ende__bild img {
+      animation: ts-oeffnen linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes ts-oeffnen {
+  from { clip-path: inset(8% 8% 8% 8% round 28px); scale: 1.12; }
+  to { clip-path: inset(0 0 0 0 round 0); scale: 1; }
+}
+
 /* Was wir übernehmen: drei Karten nach Leistungsart, Gewerke als Pillen */
 .ts-leistungen {
   list-style: none;

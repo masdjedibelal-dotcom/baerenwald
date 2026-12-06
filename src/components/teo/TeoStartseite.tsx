@@ -29,6 +29,7 @@ import { TeoEffekte } from "@/components/teo/TeoEffekte";
 import { fotoDa, TeoFoto } from "@/components/teo/TeoFoto";
 import { TEO_LINK_ANFRAGE, TeoLogo, TeoRahmen } from "@/components/teo/TeoRahmen";
 import { TeoAppAblauf } from "@/components/teo/TeoAppAblauf";
+import { TeoWortSatz } from "@/components/teo/TeoWortSatz";
 import { TeoIcon3D } from "@/components/teo/TeoIcon3D";
 import { TEO_USPS } from "@/components/teo/teo-usps";
 import { TEO_SITUATIONEN } from "@/lib/funnel/teo-anfrage";
@@ -221,6 +222,12 @@ export function TeoStartseite() {
           ))}
         </div>
       </div>
+
+      <section className="ts-abschnitt ts-abschnitt--satz" aria-label="Kurz gesagt">
+        <div className="teo-innen">
+          <TeoWortSatz text="Sie geben einen Schaden einmal ab. Um alles Weitere kümmern wir uns, vom Termin bis zur Rechnung." />
+        </div>
+      </section>
 
       <section className="ts-abschnitt ts-abschnitt--eng" id="leistungen">
         <div className="teo-innen">

@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Paperclip } from "lucide-react";
 
 type Bild = { src: string; breite: number; hoehe: number; alt: string };
@@ -163,7 +163,7 @@ export function TeoAppAblauf() {
         </div>
         <ol className="ts-app" key={weg}>
           {SCHRITTE[weg].map((s, i) => (
-            <li key={s.titel + i} className="ts-app__schritt">
+            <li key={s.titel + i} className="ts-app__schritt" style={{ "--i": i } as CSSProperties}>
               <div className="ts-app__text">
                 <span className="ts-app__nr">{i + 1}</span>
                 <h3>{s.titel}</h3>
