@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Suspense,
   createContext,
   useCallback,
   useContext,
@@ -11,6 +12,7 @@ import {
 import { usePathname } from "next/navigation";
 
 import { CookieConsentPanel } from "@/components/consent/CookieConsentPanel";
+import { MarketingTags } from "@/components/consent/MarketingTags";
 import {
   readCookieConsent,
   writeCookieConsent,
@@ -19,6 +21,7 @@ import {
   initPostHogClient,
   optOutPostHogClient,
 } from "@/lib/consent/posthog-client";
+import { hasMarketingTags } from "@/lib/marketing-tags/config";
 import {
   meldeDatenschutzUrl,
   meldeImpressumUrl,
@@ -85,6 +88,9 @@ export function CookieConsentProvider({
   const [showSettings, setShowSettings] = useState(false);
   const [statisticsDraft, setStatisticsDraft] = useState(false);
   const [statisticsEnabled, setStatisticsEnabled] = useState(false);
+  const [marketingDraft, setMarketingDraft] = useState(false);
+  const [marketingEnabled, setMarketingEnabled] = useState(false);
+  const mitMarketing = hasMarketingTags();
   const [overrideLegal, setOverrideLegal] = useState<LegalLinks | null>(null);
 
   const pathLegal = useMemo(() => legalFromMeldePath(pathname), [pathname]);
@@ -95,6 +101,8 @@ export function CookieConsentProvider({
     if (stored) {
       setStatisticsEnabled(stored.statistics);
       setStatisticsDraft(stored.statistics);
+      setMarketingEnabled(stored.marketing === true);
+      setMarketingDraft(stored.marketing === true);
       if (stored.statistics) initPostHogClient();
       onStatisticsChange(stored.statistics);
     } else {
@@ -104,8 +112,9 @@ export function CookieConsentProvider({
   }, [onStatisticsChange]);
 
   const applyStatistics = useCallback(
-    (enabled: boolean) => {
-      writeCookieConsent(enabled);
+    (enabled: boolean, marketing: boolean) => {
+      const vorher = readCookieConsent()?.marketing === true;
+      writeCookieConsent(enabled, mitMarketing && marketing);
       if (enabled) {
         initPostHogClient();
       } else {
@@ -113,31 +122,36 @@ export function CookieConsentProvider({
       }
       setStatisticsEnabled(enabled);
       setStatisticsDraft(enabled);
+      setMarketingEnabled(mitMarketing && marketing);
+      setMarketingDraft(mitMarketing && marketing);
       onStatisticsChange(enabled);
+      // Geladene Werbe-Skripte lassen sich nicht entladen → nach Widerruf neu laden
+      if (vorher && !marketing) window.location.reload();
     },
-    [onStatisticsChange]
+    [onStatisticsChange, mitMarketing]
   );
 
   const acceptStatistics = useCallback(() => {
-    applyStatistics(true);
+    applyStatistics(true, true);
     setShowBanner(false);
     setShowSettings(false);
   }, [applyStatistics]);
 
   const acceptNecessaryOnly = useCallback(() => {
-    applyStatistics(false);
+    applyStatistics(false, false);
     setShowBanner(false);
     setShowSettings(false);
   }, [applyStatistics]);
 
   const saveSettings = useCallback(() => {
-    applyStatistics(statisticsDraft);
+    applyStatistics(statisticsDraft, marketingDraft);
     setShowSettings(false);
-  }, [applyStatistics, statisticsDraft]);
+  }, [applyStatistics, statisticsDraft, marketingDraft]);
 
   const openSettings = useCallback(() => {
     const stored = readCookieConsent();
     setStatisticsDraft(stored?.statistics ?? false);
+    setMarketingDraft(stored?.marketing === true);
     setShowSettings(true);
   }, []);
 
@@ -153,9 +167,15 @@ export function CookieConsentProvider({
   return (
     <CookieConsentContext.Provider value={value}>
       {children}
+      {mitMarketing ? (
+        <Suspense fallback={null}>
+          <MarketingTags aktiv={marketingEnabled} />
+        </Suspense>
+      ) : null}
       {hydrated && showBanner ? (
         <CookieConsentPanel
           mode="banner"
+          mitMarketing={mitMarketing}
           datenschutzHref={legal.datenschutz}
           impressumHref={legal.impressum}
           onAcceptStatistics={acceptStatistics}
@@ -176,6 +196,9 @@ export function CookieConsentProvider({
             impressumHref={legal.impressum}
             statisticsDraft={statisticsDraft}
             onStatisticsDraftChange={setStatisticsDraft}
+            mitMarketing={mitMarketing}
+            marketingDraft={marketingDraft}
+            onMarketingDraftChange={setMarketingDraft}
             onSave={saveSettings}
             onNecessaryOnly={acceptNecessaryOnly}
             onAcceptStatistics={acceptStatistics}

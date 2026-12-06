@@ -3,6 +3,7 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { TeoRechtsSeite } from "@/components/teo/TeoRechtsSeite";
 import { istTeo, MARKE } from "@/lib/marke";
 import { ANBIETER } from "@/lib/recht-anbieter";
+import { MARKETING_TAGS } from "@/lib/marketing-tags/config";
 
 export const metadata: Metadata = {
   title: "Datenschutz",
@@ -352,6 +353,80 @@ function Inhalt() {
         </a>
       </p>
 
+      {MARKETING_TAGS.metaPixelId ||
+      MARKETING_TAGS.googleTagIds.length ||
+      MARKETING_TAGS.linkedinPartnerId ? (
+        <>
+          <p id="marketing">
+            <strong>Marketing (Werbe-Tags)</strong> — nur nach Ihrer Einwilligung über
+            „Akzeptieren“ bzw. die Kategorie „Marketing“ in den Cookie-Einstellungen. Ohne
+            Einwilligung werden die folgenden Dienste nicht geladen. Zweck: Wir möchten
+            messen, ob unsere Werbung zu Anfragen führt, und Besuchern unserer Website
+            später passende Werbung auf diesen Plattformen zeigen (Retargeting). Dabei
+            werden Cookies bzw. ähnliche Kennungen gesetzt und Nutzungsdaten (z.&nbsp;B.
+            aufgerufene Seiten, Zeitpunkt, IP-Adresse, Geräte- und Browserdaten sowie das
+            Absenden einer Anfrage, ohne deren Inhalt) an den jeweiligen Anbieter
+            übermittelt. Die Anbieter können diese Daten mit Ihrem dortigen Konto
+            verknüpfen.
+          </p>
+          {MARKETING_TAGS.metaPixelId ? (
+            <p>
+              <strong>Meta-Pixel</strong>: Meta Platforms Ireland Ltd., Merrion Road, Dublin
+              4, Irland. Für die Erfassung und Übermittlung sind wir gemeinsam mit Meta
+              verantwortlich (Art. 26 DSGVO,{" "}
+              <a
+                href="https://www.facebook.com/legal/controller_addendum"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Vereinbarung
+              </a>
+              ). Datenschutz:{" "}
+              <a
+                href="https://www.facebook.com/privacy/policy/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                facebook.com/privacy/policy
+              </a>
+            </p>
+          ) : null}
+          {MARKETING_TAGS.googleTagIds.length ? (
+            <p>
+              <strong>Google-Tag</strong> (Google Analytics/Google Ads): Google Ireland
+              Limited, Gordon House, Barrow Street, Dublin 4, Irland. Datenschutz:{" "}
+              <a
+                href="https://policies.google.com/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                policies.google.com/privacy
+              </a>
+            </p>
+          ) : null}
+          {MARKETING_TAGS.linkedinPartnerId ? (
+            <p>
+              <strong>LinkedIn Insight Tag</strong>: LinkedIn Ireland Unlimited Company,
+              Wilton Place, Dublin 2, Irland. Datenschutz:{" "}
+              <a
+                href="https://www.linkedin.com/legal/privacy-policy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                linkedin.com/legal/privacy-policy
+              </a>
+            </p>
+          ) : null}
+          <p>
+            Eine Übermittlung an die Mutterkonzerne in den USA ist möglich; sie sind nach
+            dem EU-US Data Privacy Framework zertifiziert (Angemessenheitsbeschluss, Art. 45
+            DSGVO). Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG
+            (Einwilligung). Sie können die Einwilligung jederzeit über „Cookie-Einstellungen“
+            am Seitenende mit Wirkung für die Zukunft widerrufen.
+          </p>
+        </>
+      ) : null}
+
       <strong id="web-push">10. Web-Push-Benachrichtigungen (VAPID)</strong>
       <p>
         Im Kunden- und Partner-Portal sowie im CRM können optionale Browser-Push-Nachrichten
@@ -504,7 +579,7 @@ function Inhalt() {
 export default function DatenschutzPage() {
   if (istTeo) {
     return (
-      <TeoRechtsSeite titel="Datenschutzerklärung" stand="Stand: 2. Juni 2026">
+      <TeoRechtsSeite titel="Datenschutzerklärung" stand="Stand: 6. Dezember 2026">
         <Inhalt />
       </TeoRechtsSeite>
     );

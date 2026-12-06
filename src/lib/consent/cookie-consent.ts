@@ -5,6 +5,8 @@ export type CookieConsentChoice = {
   version: number;
   necessary: true;
   statistics: boolean;
+  /** Werbe-Tags (Meta, Google, LinkedIn). Fehlt bei alten Entscheidungen → aus. */
+  marketing?: boolean;
   decidedAt: string;
 };
 
@@ -23,11 +25,15 @@ export function readCookieConsent(): CookieConsentChoice | null {
   }
 }
 
-export function writeCookieConsent(statistics: boolean): CookieConsentChoice {
+export function writeCookieConsent(
+  statistics: boolean,
+  marketing = false
+): CookieConsentChoice {
   const choice: CookieConsentChoice = {
     version: COOKIE_CONSENT_VERSION,
     necessary: true,
     statistics,
+    marketing,
     decidedAt: new Date().toISOString(),
   };
   if (typeof window !== "undefined") {
@@ -38,4 +44,8 @@ export function writeCookieConsent(statistics: boolean): CookieConsentChoice {
 
 export function hasStatisticsConsent(): boolean {
   return readCookieConsent()?.statistics === true;
+}
+
+export function hasMarketingConsent(): boolean {
+  return readCookieConsent()?.marketing === true;
 }

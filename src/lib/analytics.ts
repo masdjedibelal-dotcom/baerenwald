@@ -1,5 +1,6 @@
 import { capturePostHogEvent } from "@/lib/consent/posthog-client";
 import { recordMarketingClick } from "@/lib/marketing/journey-storage";
+import { marketingLead } from "@/lib/marketing-tags/client";
 
 /** Kurzlabel für Lead-/Preis-Events (Situation + Gewerke). */
 export function formatTrackLeistung(
@@ -57,6 +58,7 @@ export const track = {
 
   teoAnfrageAbgeschickt: (fall: string) => {
     ph("teo_anfrage_abgeschickt", { fall });
+    marketingLead(fall);
   },
 
   leadAbgeschickt: (leistung: string) => {

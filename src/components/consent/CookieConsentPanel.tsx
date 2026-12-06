@@ -3,12 +3,16 @@
 import Link from "next/link";
 
 import "./cookie-consent.css";
+import { marketingTagNamen } from "@/lib/marketing-tags/config";
 import { cn } from "@/lib/utils";
 
 export function CookieConsentPanel({
   mode,
   statisticsDraft = false,
   onStatisticsDraftChange,
+  mitMarketing = false,
+  marketingDraft = false,
+  onMarketingDraftChange,
   onAcceptStatistics,
   onNecessaryOnly,
   onSave,
@@ -19,6 +23,10 @@ export function CookieConsentPanel({
   mode: "banner" | "settings";
   statisticsDraft?: boolean;
   onStatisticsDraftChange?: (value: boolean) => void;
+  /** Werbe-Tags konfiguriert (nur Servus TEO) → Kategorie „Marketing“ anzeigen */
+  mitMarketing?: boolean;
+  marketingDraft?: boolean;
+  onMarketingDraftChange?: (value: boolean) => void;
   onAcceptStatistics: () => void;
   onNecessaryOnly: () => void;
   onSave?: () => void;
@@ -49,6 +57,14 @@ export function CookieConsentPanel({
               <>
                 Passen Sie Ihre Auswahl an. Technisch notwendige Speicher sind für Login und
                 den Rechner-Betrieb erforderlich und können nicht abgewählt werden.
+              </>
+            ) : mitMarketing ? (
+              <>
+                Wir verwenden <strong>technisch notwendige</strong> Speicher. Mit Ihrer
+                Einwilligung nutzen wir zusätzlich <strong>Statistik</strong> (PostHog, EU)
+                und <strong>Marketing</strong> ({marketingTagNamen().join(", ")}), um die Website zu
+                verbessern und Ihnen unsere Werbung passend zu zeigen. „Ablehnen“ lädt nichts
+                davon.
               </>
             ) : (
               <>
@@ -84,6 +100,21 @@ export function CookieConsentPanel({
                   </span>
                 </span>
               </label>
+              {mitMarketing ? (
+                <label className="cookie-consent-toggle">
+                  <input
+                    type="checkbox"
+                    checked={marketingDraft}
+                    onChange={(e) => onMarketingDraftChange?.(e.target.checked)}
+                  />
+                  <span>
+                    <strong>Marketing</strong>
+                    <span className="cookie-consent-toggle-hint">
+                      {marketingTagNamen().join(", ")} — Werbung auf diesen Plattformen
+                    </span>
+                  </span>
+                </label>
+              ) : null}
             </div>
           ) : null}
 
