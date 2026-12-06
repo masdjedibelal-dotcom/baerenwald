@@ -13,8 +13,8 @@ export default async function TeamPlaeneSeite() {
   return (
     <>
       <div className="wl-kopf">
-        <h1>Pläne.</h1>
-        <p>{plaene.length === 1 ? '1 Plan.' : `${plaene.length} Pläne.`}</p>
+        <h1>Pläne</h1>
+        <p>{plaene.length === 1 ? '1 Plan' : `${plaene.length} Pläne`}</p>
       </div>
       <TeamPlaene plaene={plaene} leer="Noch keine Pläne" />
     </>

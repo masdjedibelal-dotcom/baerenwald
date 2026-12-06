@@ -25,8 +25,8 @@ export default async function VorgaengeSeite() {
   return (
     <>
       <div className="wl-kopf">
-        <h1>Vorgänge.</h1>
-        <p>{offen === 1 ? '1 offen' : `${offen} offen`}, {vorgaenge.length - offen} erledigt.</p>
+        <h1>Vorgänge</h1>
+        <p>{offen === 1 ? '1 offen' : `${offen} offen`}, {vorgaenge.length - offen} erledigt</p>
       </div>
       <VorgaengeListe
       meineObjektIds={meineObjektIds}

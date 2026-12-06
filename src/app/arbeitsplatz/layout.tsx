@@ -6,7 +6,10 @@ import '@/teo/arbeitsplatz/kit/crm.css'
 import '@/teo/arbeitsplatz/kit/utilities.css'
 import '@/teo/arbeitsplatz/arbeitsplatz.css'
 import '@/teo/website-look.css'
+import '@/teo/arbeitslook.css'
 import '@/teo/arbeitsplatz/darstellung.css'
+
+import { Inter } from 'next/font/google'
 
 import { istTeo } from '@/lib/marke'
 import { createClient } from '@/lib/supabase/server'
@@ -14,6 +17,9 @@ import { ladeApKontext } from '@/teo/arbeitsplatz/kontext'
 import { darf } from '@/teo/arbeitsplatz/rechte'
 import { ApShell, type ApCta, type ApNavPunkt } from '@/teo/arbeitsplatz/shell/ApShell'
 import { DARSTELLUNG_SKRIPT } from '@/teo/arbeitsplatz/shell/darstellung-skript'
+
+/** Arbeits-Look wie im CRM: Inter (Website und MeinTEO bleiben bei Manrope) */
+const apSchrift = Inter({ subsets: ['latin'], variable: '--font-teo-app', display: 'swap' })
 
 export const dynamic = 'force-dynamic'
 
@@ -58,6 +64,8 @@ export default async function ArbeitsplatzLayout({ children }: { children: React
     <>
     {/* Darstellung (System/Hell/Dunkel) vor dem ersten Zeichnen setzen */}
     <script dangerouslySetInnerHTML={{ __html: DARSTELLUNG_SKRIPT }} />
+    {/* Schrift auch für Blätter und Menüs, die außerhalb der Hülle liegen */}
+    <style dangerouslySetInnerHTML={{ __html: `:root{--font-teo-app:${apSchrift.style.fontFamily}}` }} />
     <ApShell
       ctas={ctas}
       orgName={org.name}

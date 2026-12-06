@@ -372,8 +372,8 @@ export function PartnerEinsaetzeSection({
       {istTeo && !nurAktuell ? (
         // Einsätze-Seite wie im Arbeitsplatz: Titel und blaue Zeile
         <div className="wl-kopf">
-          <h1>Einsätze.</h1>
-          <p>{einsaetze == null ? "\u00a0" : `${kpi.neu + kpi.inArbeit} aktuell, ${kpi.erledigt} erledigt.`}</p>
+          <h1>Einsätze</h1>
+          <p>{einsaetze == null ? "\u00a0" : `${kpi.neu + kpi.inArbeit} aktuell, ${kpi.erledigt} erledigt`}</p>
         </div>
       ) : null}
       <PortalDetailCard title={istTeo && !nurAktuell ? undefined : ueberschrift} className={istTeo ? "teo-einsatz-liste" : undefined}>

@@ -4,6 +4,11 @@ import { PortalBusyProvider } from "@/components/shared/PortalBusyContext";
 import { istTeo } from "@/lib/marke";
 import { MARKE_ASSETS } from "@/lib/marke-assets";
 import "@/teo/portal-website-look.css";
+import "@/teo/partner-arbeitslook.css";
+import { Inter } from "next/font/google";
+
+/** TEO: Arbeits-Look wie CRM und HV-Arbeitsplatz (Inter); Kundenportal und Website bleiben bei Manrope */
+const paSchrift = Inter({ subsets: ["latin"], variable: "--font-teo-app", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Partner",
@@ -32,7 +37,14 @@ export default function PartnerLayout({ children }: { children: React.ReactNode 
   return (
     <PortalBusyProvider>
       <AdminViewBanner />
-      {children}
+      {istTeo ? (
+        <>
+          <style dangerouslySetInnerHTML={{ __html: `:root{--font-teo-app:${paSchrift.style.fontFamily}}` }} />
+          <div className="pa-al">{children}</div>
+        </>
+      ) : (
+        children
+      )}
     </PortalBusyProvider>
   );
 }

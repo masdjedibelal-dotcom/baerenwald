@@ -14,8 +14,8 @@ export default async function ObjekteSeite() {
   return (
     <>
       <div className="wl-kopf">
-        <h1>Objekte.</h1>
-        <p>{objekte.length === 1 ? '1 Haus' : `${objekte.length} Häuser`}.</p>
+        <h1>Objekte</h1>
+        <p>{objekte.length === 1 ? '1 Haus' : `${objekte.length} Häuser`}</p>
       </div>
       <ObjekteListe objekte={objekte} darfBearbeiten={darf(k.person, 'objekte.bearbeiten')} verwaltung={verwaltung} />
     </>

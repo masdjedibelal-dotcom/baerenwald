@@ -16,8 +16,8 @@ export default async function TeamRoute() {
   return (
     <>
       <div className="wl-kopf">
-        <h1>Team.</h1>
-        <p>{personen.length === 1 ? '1 Person' : `${personen.length} Personen`}.</p>
+        <h1>Team</h1>
+        <p>{personen.length === 1 ? '1 Person' : `${personen.length} Personen`}</p>
       </div>
       <TeamSeite personen={personen} objekte={objekte.map((o) => ({ id: o.id, name: o.name }))} />
     </>

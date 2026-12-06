@@ -1,0 +1,236 @@
+/*
+ * TEO-Arbeitsplatz + Team-App im Arbeits-Look wie das CRM (Entscheidung 06.12.2026).
+ * Wird nach website-look.css und vor darstellung.css geladen und wirkt nur unter .ap-wl.
+ * MeinTEO (.mein-wl) und /portal behalten den Website-Look.
+ * Grundsatz: Inter 14 px, kleine Radien (8 / 12), Linien statt weicher Schatten, Schrift max. 600,
+ * ein Navy-Hauptknopf je Seite, zweiter Knopf neutral, Listen als eine Karte mit Trennlinien,
+ * Leisten unten fest am Rand. Farben über --teo-* (der Dunkelmodus setzt sie um).
+ */
+
+html .ap-wl {
+  --r: 10px;
+  --r-card: 12px;
+  --r-lg: 14px;
+  --r-sheet: 16px;
+  --r-field: 8px;
+  --r-button: 8px;
+  --teo-karte-schatten: 0 1px 2px rgba(11, 31, 58, 0.05);
+  --shadow: var(--teo-karte-schatten);
+  font-family: var(--font-teo-app), -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  letter-spacing: -0.006em;
+}
+html .ap-wl :is(.ueber-val, .lc-desk, td) { font-variant-numeric: tabular-nums; }
+
+/* ── Menü links: Icons wieder sichtbar, kompakte Einträge wie im CRM ── */
+@media (min-width: 900px) {
+  html .ap-wl.app { grid-template-columns: 232px 1fr; }
+}
+html .ap-wl .sidebar { padding: 16px 12px; }
+html .ap-wl .sidebar-top { padding: 4px 8px 18px; }
+html .ap-wl .sidebar-brandname { font-size: 12.5px; font-weight: 600; }
+html .ap-wl .sidebar-nav { gap: 2px; }
+html .ap-wl .sidebar-icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+html .ap-wl .sidebar-icon .mock-icon,
+html .ap-wl .sidebar-icon .icon-ctx-sidebar,
+html .ap-wl .sidebar-icon svg { display: inline-flex; width: 18px; height: 18px; flex: 0 0 18px; color: var(--teo-text-2); }
+html .ap-wl .sidebar-label { font-size: 14px; }
+html .ap-wl .sidebar-icon.active { font-weight: 600; }
+html .ap-wl .sidebar-icon.active :is(.mock-icon, svg) { color: var(--teo-blau); }
+html .ap-wl .nav-zaehler { border-radius: 6px; font-weight: 600; padding: 1px 7px; }
+
+/* ── Kopfzeile und Seite ────────────────────────────────── */
+html .ap-wl .topbar { height: 56px; padding: 0 28px; }
+html .ap-wl .topbar-title-text { font-size: 14px; font-weight: 600; color: var(--teo-navy); }
+html .ap-wl .page-inner { padding: 28px 32px 56px; max-width: 1200px; }
+html .ap-wl .ap-avatar { width: 32px; height: 32px; font-size: 12px; font-weight: 600; }
+html .ap-wl .ap-neu-btn,
+html .ap-wl .ap-glocke > .btn.btn.btn,
+html .ap-wl .topbar-actions > .btn.btn.btn.icon { width: 32px; height: 32px; min-width: 32px; border-radius: 8px; }
+
+/* Seitenkopf: Titel + Unterzeile statt großer zweizeiliger Überschrift */
+html .ap-wl .wl-kopf { gap: 2px; margin: 0 0 20px; }
+html .ap-wl .wl-kopf h1 { font-size: clamp(22px, 2vw, 26px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+html .ap-wl .wl-kopf p { font-size: 14px; font-weight: 400; letter-spacing: 0; line-height: 1.4; color: var(--teo-text-2); }
+
+/* ── Karten, Kacheln ────────────────────────────────────── */
+html .ap-wl .card,
+html .ap-wl .ueber-kpi,
+html .ap-wl .tm-karte { border-radius: 12px; box-shadow: var(--teo-karte-schatten); }
+html .ap-wl .card-h { padding: 14px 20px 12px; border-bottom: 1px solid var(--teo-linie-fein); }
+html .ap-wl .card-title { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+html .ap-wl .card-b { padding: 12px 20px 16px; }
+html .ap-wl .ueber-kpi { padding: 16px 18px; }
+html .ap-wl .ueber-val { font-size: 26px; font-weight: 600; }
+html .ap-wl .ueber-label { font-size: 13px; font-weight: 500; }
+/* hervorgehobene Kachel: feiner Goldrand bleibt, aber 1 px */
+html .ap-wl .ap-kachel--hervor { box-shadow: inset 3px 0 0 var(--teo-gold); border-color: var(--teo-linie); }
+
+/* ── Listen: eine Karte mit Trennlinien statt Karte je Zeile ── */
+html .ap-wl .listcard {
+  background: var(--card, #ffffff);
+  border: 1px solid var(--teo-linie);
+  border-radius: 12px;
+  box-shadow: var(--teo-karte-schatten);
+  overflow: hidden;
+}
+html .ap-wl .listcard > .list-row:not(.head) {
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--teo-linie-fein);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+html .ap-wl .listcard > .list-row:not(.head):last-child { border-bottom: 0; }
+html .ap-wl .list-row { padding: 10px 16px; font-size: 14px; }
+html .ap-wl .list-row.head { font-size: 12.5px; font-weight: 600; color: var(--teo-text-2); }
+html .ap-wl .list-row:hover { background: var(--teo-grund); }
+html .ap-wl .lc-title { font-weight: 600; }
+html .ap-wl .card .listcard { border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+
+/* ── Knöpfe ─────────────────────────────────────────────── */
+html .ap-wl .btn.btn.btn { border-radius: 8px; font-weight: 600; }
+html .ap-wl .btn.btn.btn:not(.icon):not(.sm) { height: 34px; min-height: 34px; padding: 0 14px; font-size: 14px; }
+html .ap-wl .btn.btn.btn.sm { border-radius: 8px; }
+html .ap-wl .btn.btn.btn.secondary,
+html .ap-wl .btn.btn.btn.ghost.btn-rand {
+  background: var(--card, #ffffff);
+  border: 1px solid var(--teo-linie);
+  color: var(--teo-navy);
+}
+html .ap-wl .btn.btn.btn.secondary:hover:not(:disabled) { background: var(--teo-grund); }
+html .ap-wl .btn.btn.btn.icon { border-radius: 8px; }
+/* Ein Hauptknopf je Seite: Knöpfe in Karten neutral */
+html .ap-wl .page .card .btn.btn.btn.primary:not(:disabled) {
+  background: var(--card, #ffffff);
+  border-color: var(--teo-linie);
+  color: var(--teo-navy);
+}
+html .ap-wl .page .card .btn.btn.btn.primary:hover:not(:disabled) { background: var(--teo-grund); }
+html .ap-wl .topbar-cta.btn.btn.btn { padding: 0 14px; height: 34px; font-size: 14px; font-weight: 600; }
+
+/* ── Filter, Reiter, Status, Felder ─────────────────────── */
+html .ap-wl .chip { height: 30px; padding: 0 12px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+html .ap-wl .badge { border-radius: 6px; padding: 2px 8px; font-size: 12.5px; font-weight: 600; }
+html .ap-wl .input,
+html .ap-wl select.input,
+html .ap-wl textarea.input { border-radius: 8px; font-size: 14px; }
+html .ap-wl .ap-filterzeile > .input:first-child { border-radius: 8px; }
+html .ap-wl .ap-filterzeile { flex-wrap: nowrap; }
+html .ap-wl .ap-filterzeile > .input,
+html .ap-wl .ap-filterzeile > select { flex: 1 1 240px; height: 36px; min-height: 36px; }
+html .ap-wl .ap-filterzeile > select { flex: 0 1 240px; }
+html .ap-wl .dshell-nav { gap: 2px; }
+html .ap-wl .dshell-navitem { border: 0; border-radius: 8px; background: transparent; padding: 0 12px; height: 34px; font-weight: 500; }
+html .ap-wl .dshell-navitem.active,
+html .ap-wl .dshell-navitem[aria-selected='true'] { background: var(--teo-blau-bg); color: var(--teo-navy); font-weight: 600; }
+html .ap-wl .seg { border-radius: 8px; }
+html .ap-wl .seg > * { border-radius: 6px; }
+html .ap-wl .seg > .on { background: var(--card, #ffffff); color: var(--teo-navy); box-shadow: 0 1px 2px rgba(11, 31, 58, 0.08); }
+html .ap-wl .empty > div:nth-child(2) { font-size: 15px; font-weight: 600 !important; }
+
+/* ── Blätter und Menüs ──────────────────────────────────── */
+.editor-sheet__title { font-weight: 600; }
+html .ap-wl .ap-sheet .ap-sheet__speichern-oben { border-radius: 8px; }
+html .ap-wl .ap-speichern-schwebend { border-radius: 12px; }
+html .ap-wl .ap-mailadresse,
+html .ap-wl .ap-schadenmail { border-radius: 12px; }
+html .ap-wl .ap-schadenmail__knopf,
+html .ap-wl .ap-schadenmail__icon,
+html .ap-wl .ap-melden__zurueck { border-radius: 8px; }
+html .ap-wl .ap-melden__frage { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+html .ap-wl .ap-melden__unter { font-weight: 500; color: var(--teo-text-2); }
+html .ap-wl .ap-melden__kachel { border-radius: 12px !important; box-shadow: none; }
+html .ap-wl .ap-melden__icon { border-radius: 8px; }
+html .ap-wl .ap-melden__label { font-size: 15px; font-weight: 600; }
+html .ap-wl .ap-melden__schalter { border-radius: 12px !important; }
+html .ap-wl .ap-melden__fuss .btn.btn.btn { height: 44px; border-radius: 8px; font-size: 15px; font-weight: 600; }
+html .ap-wl .ap-schadenmail__titel,
+html .ap-wl .ap-mailadresse__text { font-weight: 600; }
+
+/* ── Handy ──────────────────────────────────────────────── */
+@media (max-width: 899px) {
+  html .ap-wl .topbar { height: 56px; padding: 0 16px; }
+  html .ap-wl .page-inner { padding: 20px 16px 96px; }
+}
+@media (max-width: 767px) {
+  html .ap-wl .ap-filterzeile { flex-wrap: wrap; }
+  html .ap-wl .ap-filterzeile > .input,
+  html .ap-wl .ap-filterzeile > select { flex: 1 1 140px; min-width: 0; }
+  /* Felder 16 px, sonst zoomt iOS beim Antippen */
+  html .ap-wl :is(.input, select.input, textarea.input) { font-size: 16px; }
+  html .ap-wl .topbar-title-text { font-size: 16px; font-weight: 600; }
+  html .ap-wl .topbar-zurueck { font-weight: 600; font-size: 16px; }
+  html .ap-wl .topbar-cta.btn.btn.btn,
+  html .ap-wl .ap-neu-btn { width: 36px; height: 36px; min-width: 36px; border-radius: 8px; }
+  /* Listen: eine Karte, Zeilen mit Linie und Pfeil */
+  html .ap-wl .listcard > .list-row:not(.head) { margin: 0; border-radius: 0; padding: 12px 36px 12px 16px !important; }
+  html .ap-wl .listbar-chips .chip { height: 34px; min-height: 34px; padding: 0 12px; border-radius: 8px; box-shadow: none; font-weight: 600; }
+  /* Menüleiste unten fest am Rand wie im CRM */
+  html .ap-wl .bottomnav {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 56px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border: 0;
+    border-top: 1px solid var(--teo-linie);
+    border-radius: 0;
+    background: var(--card, #ffffff);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  html .ap-wl .bottomnav-item { color: var(--teo-text-2); }
+  html .ap-wl .bottomnav-item.active { color: var(--teo-blau); margin: 0; }
+  html .ap-wl .bottomnav-item.active::before { display: none; }
+  html .ap-wl .bottomnav-item__lbl { font-weight: 500; }
+  html .ap-wl .ap-speichern-schwebend { left: 12px; right: 12px; bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ── Team-App ───────────────────────────────────────────── */
+html .ap-wl .tm-titel { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+html .ap-wl .tm-karte { border-radius: 12px; padding: 14px 16px; }
+html .ap-wl .tm-karte__titel,
+html .ap-wl .tm-kopf__org { font-weight: 600; }
+html .ap-wl .tm-kopf__ab,
+html .ap-wl .tm-kopf__marke { border-radius: 8px; }
+html .ap-wl .tm-kopf__ab--text { font-weight: 600; }
+html .ap-wl .tm-nav {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border: 0;
+  border-top: 1px solid var(--teo-linie);
+  border-radius: 0;
+  background: var(--card, #ffffff);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+html .ap-wl .tm-nav__punkt { color: var(--teo-text-2); font-weight: 500; }
+html .ap-wl .tm-nav .tm-nav__punkt.is-aktiv.is-aktiv { color: var(--teo-blau) !important; background: transparent !important; margin: 0; }
+html .ap-wl .tm-nav__punkt .mock-icon { display: inline-flex; color: inherit; }
+
+/* Blätter, Menüs und Hinweise liegen außerhalb der Hülle – gleiche Schrift */
+body:has(.ap-wl) { font-family: var(--font-teo-app), -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
+
+/* Glocke (aus dem Portal) wie die anderen Kopf-Knöpfe: 32 px, eckig */
+html .ap-wl .ap-glocke button,
+html .ap-wl .ap-glocke .portal-bell-trigger { width: 32px; height: 32px; min-width: 32px; border-radius: 8px; box-shadow: none; }
+/* Beträge in Listen nicht umbrechen */
+html .ap-wl .list-row .lc-desk:last-child { white-space: nowrap; }
+@media (min-width: 768px) {
+  html .ap-wl .btn.btn.btn.sm:not(.icon) { height: 30px; min-height: 30px; padding: 0 12px; font-size: 13px; }
+}
+html .ap-wl .portal-bell-trigger.portal-bell-trigger.portal-bell-trigger { width: 32px !important; height: 32px !important; min-width: 32px !important; border-radius: 8px !important; box-shadow: none !important; }

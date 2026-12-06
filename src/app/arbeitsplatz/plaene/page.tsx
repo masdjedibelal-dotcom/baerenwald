@@ -21,11 +21,11 @@ export default async function PlaeneSeite() {
   return (
     <>
     <div className="wl-kopf">
-      <h1>Pläne.</h1>
+      <h1>Pläne</h1>
       <p>
         {ueberfaellig + heute === 0
-          ? 'Nichts fällig.'
-          : [ueberfaellig ? `${ueberfaellig} überfällig` : null, heute ? `${heute} heute fällig` : null].filter(Boolean).join(', ') + '.'}
+          ? 'Nichts fällig'
+          : [ueberfaellig ? `${ueberfaellig} überfällig` : null, heute ? `${heute} heute fällig` : null].filter(Boolean).join(', ')}
       </p>
     </div>
     <PlaeneListe

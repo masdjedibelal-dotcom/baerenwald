@@ -37,8 +37,8 @@ export function EinstellungenSeite({
   return (
     <div className="ap-schmal ap-start">
       <div className="wl-kopf">
-        <h1>Einstellungen.</h1>
-        <p>Für {f.anzeigename || 'Ihre Verwaltung'}.</p>
+        <h1>Einstellungen</h1>
+        <p>Für {f.anzeigename || 'Ihre Verwaltung'}</p>
       </div>
       <MockCard title="Organisation" icon="building">
         <MockFormSection>

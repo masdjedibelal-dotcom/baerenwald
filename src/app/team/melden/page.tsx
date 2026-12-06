@@ -15,7 +15,7 @@ export default async function TeamMeldenSeite() {
   return (
     <>
       <div className="wl-kopf">
-        <h1>Melden.</h1>
+        <h1>Melden</h1>
         <p>Was ist kaputt?</p>
       </div>
       <TeamMelden
