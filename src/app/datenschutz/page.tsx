@@ -427,6 +427,19 @@ function Inhalt() {
         </>
       ) : null}
 
+      {istTeo ? (
+        <p id="brief-codes">
+          <strong>QR-Codes auf unseren Briefen</strong> — Unsere Briefe an Hausverwaltungen
+          tragen je Empfänger einen eigenen QR-Code. Wird er aufgerufen, erfahren wir, dass der
+          Brief an die jeweilige Firma geöffnet wurde, und können gezielt nachfassen. Dabei
+          setzen wir kein Cookie und speichern keine Daten über das Gerät oder die Person, die
+          scannt. Die Briefnummer steht in der aufgerufenen Adresse; Statistik- und Werbedienste
+          (siehe oben) erhalten sie nur nach Ihrer Einwilligung. Rechtsgrundlage: Art. 6 Abs. 1
+          lit. f DSGVO (berechtigtes Interesse an der Auswertung unserer Werbung bei
+          Geschäftskunden).
+        </p>
+      ) : null}
+
       <strong id="web-push">10. Web-Push-Benachrichtigungen (VAPID)</strong>
       <p>
         Im Kunden- und Partner-Portal sowie im CRM können optionale Browser-Push-Nachrichten

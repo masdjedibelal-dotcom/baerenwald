@@ -41,7 +41,7 @@ import { MARKE } from "@/lib/marke";
 import "@/app/teo-start.css";
 
 /** Vergleich ohne / mit teo: je Zeile ein Problem und unsere Antwort darauf. */
-const HEUTE = [
+export const HEUTE = [
   "Sie telefonieren zwischen Mieter, Handwerker und Eigentümer hin und her",
   "Keiner weiß, wo ein Auftrag gerade steht",
   "Gute Handwerker haben keine Zeit",
@@ -49,7 +49,7 @@ const HEUTE = [
   "Unterlagen für Versicherung und Versammlung zusammensuchen",
 ] as const;
 
-const MIT_TEO = [
+export const MIT_TEO = [
   "Ein Ansprechpartner koordiniert alles",
   "Alle sehen denselben Stand, mit Fotos",
   "Unser Netz hat auch kurzfristig jemanden",
@@ -73,7 +73,7 @@ const HAUS = [
 ] as const;
 
 /** So starten wir: drei Schritte für eine neue Verwaltung. */
-const START = [
+export const START = [
   { titel: "Kostenloses Gespräch", text: "Bei Ihnen oder am Telefon. Wir lernen Ihre Häuser kennen und klären, was Sie abgeben möchten." },
   { titel: "Häuser und Grenze anlegen", text: "Wir legen Ihre Objekte an und je Haus den Betrag, bis zu dem wir direkt beauftragen." },
   { titel: "Erster Auftrag", text: "Per E-Mail oder im Portal. Ab dann läuft es." },
