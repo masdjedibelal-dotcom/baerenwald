@@ -60,7 +60,11 @@ export default async function MeinSeite() {
   const { orgKennung, datenschutzUrl, impressumUrl, ...brand } = await loadOrgBrand(hausOrgId)
   const legal = resolveMeldeLegalUrls({ meldeSlug: orgKennung, datenschutz_url: datenschutzUrl, impressum_url: impressumUrl })
   const hausPlaene = hausIds.flatMap((id) => plaene.get(id) ?? [])
-  const offeneMeldungen = meldungen.filter((m) => m.stufe !== 'erledigt').length
+  // Mit Häusern zählen die offenen Vorgänge (die Liste darunter); ohne Haus die eigenen Meldungen
+  const offen = objekte.length
+    ? objekte.reduce((n, o) => n + o.vorgaenge.filter((v) => !v.erledigt).length, 0)
+    : meldungen.filter((m) => m.stufe !== 'erledigt').length
+  const offenWort = objekte.length ? ['Ein Vorgang ist', 'Vorgänge sind'] : ['Eine Meldung ist', 'Meldungen sind']
   const personName = String(eigentuemer?.person.name ?? user.user_metadata?.name ?? user.email).trim()
 
   return (
@@ -74,7 +78,7 @@ export default async function MeinSeite() {
       <div className="space-y-5">
         <div className="wl-kopf">
           <h1>{begruessung()}</h1>
-          <p>{offeneMeldungen === 1 ? 'Eine Meldung ist in Arbeit.' : offeneMeldungen ? `${offeneMeldungen} Meldungen sind in Arbeit.` : 'Alles erledigt.'}</p>
+          <p>{offen === 1 ? `${offenWort[0]} offen.` : offen ? `${offen} ${offenWort[1]} offen.` : 'Alles erledigt.'}</p>
         </div>
         {objekte.map((o) => (
           <MieterWlCard key={o.id}>

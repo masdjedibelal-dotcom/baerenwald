@@ -124,54 +124,32 @@ export type PortalFlowTimelineVariant =
   | "mieter"
   | "hausmeister";
 
+// Ein Satz Wörter je Variante für Rechner und Handy (vorher hieß derselbe Schritt am Handy anders, z. B. „Aktiv“ statt „In Bearbeitung“).
+// Kurz genug für fünf Spalten am Handy; dort dürfen die Wörter umbrechen statt abgeschnitten zu werden.
 // Ohne HV-Ablauf (Bärenwald) gibt es keinen Freigabe-Schritt — Meldung geht direkt in Bearbeitung
-const FLOW_LABELS_HV_DESKTOP = [
+const FLOW_LABELS_HV = [
   "Gemeldet",
-  funktionAn("hvWorkflow") ? "Freigegeben" : "In Bearbeitung",
-  "Angebot",
-  "Auftrag",
-  "Rechnung",
-] as const;
-
-const FLOW_LABELS_HV_MOBILE = [
-  "Neu",
-  funktionAn("hvWorkflow") ? "Freigabe" : "Aktiv",
+  funktionAn("hvWorkflow") ? "Freigabe" : "In Arbeit",
   "Angebot",
   "Auftrag",
   "Rechnung",
 ] as const;
 
 /** Privat / Eigentümer — kein HV-Freigabe-Schritt (D7). */
-const FLOW_LABELS_PRIVAT_DESKTOP = [
+const FLOW_LABELS_PRIVAT = [
   "Anfrage",
-  "In Bearbeitung",
+  "In Arbeit",
   "Angebot",
   "Auftrag",
   "Rechnung",
 ] as const;
 
-const FLOW_LABELS_PRIVAT_MOBILE = [
-  "Neu",
-  "Aktiv",
-  "Angebot",
-  "Auftrag",
-  "Rechnung",
-] as const;
-
-const FLOW_LABELS_HM_DESKTOP = [
+const FLOW_LABELS_HM = [
   "Gemeldet",
-  "In Prüfung",
-  "Beauftragt",
-  "Ausführung",
-  "Erledigt",
-] as const;
-
-const FLOW_LABELS_HM_MOBILE = [
-  "Neu",
   "Prüfung",
-  "Auftrag",
+  "Beauftragt",
   "Vor Ort",
-  "Fertig",
+  "Erledigt",
 ] as const;
 
 export function portalFlowTimelineLabels(
@@ -181,13 +159,10 @@ export function portalFlowTimelineLabels(
   if (variant === "mieter") {
     return MIETER_STG.map((s) => s.title_de);
   }
-  if (variant === "privat") {
-    return mobile ? FLOW_LABELS_PRIVAT_MOBILE : FLOW_LABELS_PRIVAT_DESKTOP;
-  }
-  if (variant === "hausmeister") {
-    return mobile ? FLOW_LABELS_HM_MOBILE : FLOW_LABELS_HM_DESKTOP;
-  }
-  return mobile ? FLOW_LABELS_HV_MOBILE : FLOW_LABELS_HV_DESKTOP;
+  void mobile; // Rechner und Handy zeigen dieselben Wörter
+  if (variant === "privat") return FLOW_LABELS_PRIVAT;
+  if (variant === "hausmeister") return FLOW_LABELS_HM;
+  return FLOW_LABELS_HV;
 }
 
 /** detailRole → Timeline-Variante (Eigentümer bewusst wie privat, siehe Kommentar im UI). */

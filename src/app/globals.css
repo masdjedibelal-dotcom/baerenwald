@@ -3493,6 +3493,19 @@ h3 {
     color: var(--p2-ink, #142019);
   }
 
+  /* Handy: Wörter umbrechen statt „Rechnu…“ abzuschneiden (gleiche Wörter wie am Rechner) */
+  @media (max-width: 640px) {
+    .portal-flow-timeline-labels,
+    .portal-flow-timeline-bars { gap: 6px; }
+    .portal-flow-timeline-labels > span {
+      font-size: 11px;
+      line-height: 1.25;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+    }
+  }
+
   .portal-detail-tabs-nav {
     margin-bottom: var(--p2-space-4);
   }
