@@ -2,21 +2,13 @@
 
 import { useEffect } from "react";
 
-/** Was beim Scrollen nacheinander erscheint: Überschriften und die Einträge der Listen/Karten je Abschnitt. */
+/** Was beim Scrollen erscheint: nur die Überschriften (ruhiger als jede Karte einzeln). */
 const ZIELE = [
   ".ts-abschnitt h2",
-  ".ts-vorher__karte li",
-  ".ts-leistungen__karte",
-  ".ts-app__schritt",
-  ".ts-icons li",
-  ".ts-beteiligte__karten li",
-  ".ts-beteiligte__system",
-  ".ts-einstieg__liste li",
-  ".ts-kosten__zeile",
 ].join(",");
 
 /**
- * Startseite: Effekte, die das Lesen führen (sanftes Einblenden, Hervorhebung, Durchstreichen, Farbformen).
+ * Startseite: dezente Effekte (Überschriften blenden ein, Farbformen scrollen versetzt).
  * Ohne JS oder bei „Bewegung reduzieren“ ist alles sofort sichtbar — die Klasse teo-fx schaltet die Effekte erst ein.
  */
 export function TeoEffekte() {

@@ -23,6 +23,7 @@ import {
   Zap,
 } from "lucide-react";
 
+import { TeoFallVerlauf } from "@/components/teo/TeoFallVerlauf";
 import { TeoAblaufKarte } from "@/components/teo/TeoAblaufKarte";
 import { TeoEffekte } from "@/components/teo/TeoEffekte";
 import { fotoDa, TeoFoto } from "@/components/teo/TeoFoto";
@@ -40,29 +41,15 @@ import { MARKE } from "@/lib/marke";
 
 import "@/app/teo-start.css";
 
-/** Vergleich ohne / mit teo: je Zeile ein Problem und unsere Antwort darauf. */
-export const HEUTE = [
-  "Sie telefonieren zwischen Mieter, Handwerker und Eigentümer hin und her",
-  "Keiner weiß, wo ein Auftrag gerade steht",
-  "Gute Handwerker haben keine Zeit",
-  "Abnahmen ohne technisches Fachwissen",
-  "Unterlagen für Versicherung und Versammlung zusammensuchen",
-] as const;
-
-export const MIT_TEO = [
-  "Ein Ansprechpartner koordiniert alles",
-  "Alle sehen denselben Stand, mit Fotos",
-  "Unser Netz hat auch kurzfristig jemanden",
-  "Wir nehmen fachlich ab und kümmern uns um Mängel",
-  "Schadenunterlagen und Jahresbericht auf Knopfdruck",
-] as const;
-
 /** Was teo ist und was Sie davon haben (Generalunternehmer mit eigener Software). */
 const VORTEILE = [
   { icon: Network, bild: "netzwerk", titel: "Eigene Handwerker und Partnernetz", text: "Vieles machen wir selbst. Für alles andere haben wir geprüfte Betriebe in München." },
   { icon: ShieldCheck, bild: "schild", titel: "Gewährleistung durch uns", text: "Ihr Vertragspartner sind immer wir. Wir nehmen jede Arbeit ab. Kommt ein Schaden wieder, reicht ein Klick auf „Wieder aufgetreten“." },
   { icon: ReceiptText, bild: "rechnung", titel: "Keine Gebühren, kein Aufschlag", text: "Sie zahlen den Preis eines Fachbetriebs. Für die Koordination berechnen wir nichts extra." },
 ] as const;
+
+/** Laufband unter dem Fallbeispiel: die Gewerke, die wir abdecken */
+const GEWERKE_BAND = ["Sanitär", "Heizung", "Elektro", "Fenster & Türen", "Dach", "Fassade", "Maler", "Bad & Leitungen", "Hausmeister", "Wartung & Prüfungen", "Winterdienst", "Reinigung & Garten"] as const;
 
 /** Alles zum Haus an einer Stelle (Funktionen des Arbeitsplatzes). */
 const HAUS = [
@@ -215,55 +202,29 @@ export function TeoStartseite() {
 
       <section className="ts-abschnitt" id="problem">
         <div className="teo-innen">
-          <h2 className="ts-zentriert-text ts-zweizeilig">
-            <span>Weniger Zeit für Handwerker.</span> <span className="ts-blau">Mehr Zeit für die Verwaltung.</span>
-          </h2>
-          <div className="ts-vorher">
-            <div className="ts-vorher__karte">
-              <h3>Ohne teo</h3>
-              <ul>
-                {HEUTE.map((t) => (
-                  <li key={t}>
-                    <span className="ts-vorher__zeichen ts-vorher__zeichen--nein" aria-hidden="true">
-                      <X size={14} strokeWidth={2.5} />
-                    </span>
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="ts-vorher__karte ts-vorher__karte--teo">
-              <h3>Mit teo</h3>
-              <ul>
-                {MIT_TEO.map((t) => (
-                  <li key={t}>
-                    <span className="ts-vorher__zeichen" aria-hidden="true">
-                      <Check size={14} strokeWidth={3} />
-                    </span>
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <p className="ts-kosten__zeile">So betreuen Sie mehr Häuser mit demselben Team.</p>
-          <div className="ts-praxis">
-            <span className="ts-praxis__kick">Aus der Praxis</span>
-            <h3>Wasserschaden im Treppenhaus</h3>
-            <p>
-              Die Mieterin meldet den Fleck an der Decke. Wir schicken Installateur, Trocknung und Maler. Sie sehen jeden Schritt mit Fotos und
-              bekommen am Ende eine Rechnung, ohne einen einzigen Anruf.
-            </p>
-            <Link href={`${TEO_LINK_ANFRAGE}?l=schaden`} className="teo-btn">
-              Schaden melden
-            </Link>
-          </div>
+          <h2 className="ts-zentriert-text">Ein Wasserschaden, von Montag bis Freitag</h2>
+          <p className="ts-warum__satz">So läuft ein typischer Fall bei uns. Sie geben ihn einmal ab und sehen jeden Schritt.</p>
+          <TeoFallVerlauf />
         </div>
       </section>
 
+      <div className="ts-band" aria-hidden="true">
+        <div className="ts-band__lauf">
+          {[0, 1].map((n) => (
+            <span key={n}>
+              {GEWERKE_BAND.map((g) => (
+                <span key={g} className="ts-band__eintrag">
+                  {g}
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </div>
+
       <section className="ts-abschnitt ts-abschnitt--eng" id="leistungen">
         <div className="teo-innen">
-          <h2 className="ts-zentriert-text">Was wir übernehmen.</h2>
+          <h2 className="ts-zentriert-text">Was wir übernehmen</h2>
           <ul className="ts-leistungen">
             {LEISTUNGEN.map((l) => (
               <li key={l.titel} className="ts-leistungen__karte">
@@ -313,9 +274,7 @@ export function TeoStartseite() {
 
       <section className="ts-abschnitt" id="haus">
         <div className="teo-innen">
-          <h2 className="ts-zentriert-text ts-zweizeilig">
-            <span>Alles zum Haus</span> <span className="ts-blau">an einer Stelle.</span>
-          </h2>
+          <h2 className="ts-zentriert-text">Alles zum Haus an einer Stelle</h2>
           <ul className="ts-icons ts-icons--vier ts-icons--blau">
             {HAUS.map((h) => (
               <li key={h.titel}>
@@ -330,9 +289,7 @@ export function TeoStartseite() {
 
       <section className="ts-abschnitt ts-abschnitt--warm" id="rollen">
         <div className="teo-innen">
-          <h2 className="ts-zentriert-text ts-zweizeilig">
-            <span>Jeder sieht,</span> <span className="ts-blau">was er braucht.</span>
-          </h2>
+          <h2 className="ts-zentriert-text">Für alle Beteiligten im Haus</h2>
           <div className="ts-beteiligte">
             <ul className="ts-beteiligte__karten">
               {BETEILIGTE.map((b) => (
@@ -366,9 +323,7 @@ export function TeoStartseite() {
 
       <section className="ts-abschnitt" id="was-teo-ist">
         <div className="teo-innen">
-          <h2 className="ts-zentriert-text ts-zweizeilig">
-            <span>Ein Handwerksbetrieb</span> <span className="ts-blau">mit eigener Software.</span>
-          </h2>
+          <h2 className="ts-zentriert-text">Ein Handwerksbetrieb mit eigener Software</h2>
           <p className="ts-warum__satz">
             Den Ablauf von der Meldung bis zur Rechnung haben wir selbst digitalisiert. Deshalb geht bei uns weniger verloren als am Telefon.
           </p>
@@ -386,9 +341,7 @@ export function TeoStartseite() {
 
       <section className="ts-abschnitt ts-abschnitt--eng ts-abschnitt--warm" id="start">
         <div className="teo-innen">
-          <h2 className="ts-zentriert-text ts-zweizeilig">
-            <span>So starten wir.</span> <span className="ts-blau">In drei Schritten.</span>
-          </h2>
+          <h2 className="ts-zentriert-text">So fangen wir an</h2>
           <ol className="ts-start">
             {START.map((st, i) => (
               <li key={st.titel}>
@@ -432,7 +385,7 @@ export function TeoStartseite() {
       <section className="ts-abschnitt" id="faq">
         <div className="teo-innen">
           <div className="ts-faq">
-            <h2 className="ts-zentriert-text">Häufige Fragen.</h2>
+            <h2 className="ts-zentriert-text">Häufige Fragen</h2>
             <div className="teo-faq ts-faq__liste">
               {TEO_FAQ.map((f, i) => (
                 <details key={f.frage} open={i === 0}>
@@ -447,9 +400,7 @@ export function TeoStartseite() {
 
       <section className="ts-abschnitt ts-abschnitt--warm" id="ratgeber">
         <div className="teo-innen">
-          <h2 className="ts-zentriert-text ts-zweizeilig">
-            <span>Wissen für Verwaltungen.</span> <span className="ts-blau">Kurz und verlässlich.</span>
-          </h2>
+          <h2 className="ts-zentriert-text">Ratgeber für Verwaltungen</h2>
           <div className="tr-raster ts-ratgeber">
             {RATGEBER_START.map((a) => (
               <TeoRatgeberKarte key={a.slug} a={a} />

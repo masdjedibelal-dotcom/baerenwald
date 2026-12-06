@@ -152,9 +152,7 @@ export function TeoAppAblauf() {
   return (
     <section className={`ts-abschnitt ts-ablauf ts-ablauf--${weg}`} id="ablauf">
       <div className="teo-innen">
-        <h2 className="ts-zentriert-text ts-zweizeilig">
-          <span>So arbeiten Sie mit uns.</span> <span className="ts-blau">Mit Portal oder ohne.</span>
-        </h2>
+        <h2 className="ts-zentriert-text">So arbeiten Sie mit uns, mit Portal oder ohne</h2>
         <div className="ts-ablauf__umschalter" role="tablist" aria-label="Wie Sie mit uns arbeiten">
           <button type="button" role="tab" aria-selected={weg === "portal"} className={weg === "portal" ? "ist-aktiv" : ""} onClick={() => setWeg("portal")}>
             Im teo-Portal

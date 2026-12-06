@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, X } from "lucide-react";
 
+import { TeoFallVerlauf } from "@/components/teo/TeoFallVerlauf";
 import { TeoEffekte } from "@/components/teo/TeoEffekte";
 import { TeoFoto } from "@/components/teo/TeoFoto";
 import { TeoIcon3D } from "@/components/teo/TeoIcon3D";
 import { TEO_LINK_ANFRAGE, TeoRahmen } from "@/components/teo/TeoRahmen";
-import { HEUTE, MIT_TEO, START, TEO_FAQ } from "@/components/teo/TeoStartseite";
+import { START, TEO_FAQ } from "@/components/teo/TeoStartseite";
 import { TEO_USPS } from "@/components/teo/teo-usps";
 import { SITE_CONFIG } from "@/lib/config";
 import { istTeo, MARKE } from "@/lib/marke";
@@ -86,45 +86,15 @@ export default function VerwaltungPage() {
 
       <section className="ts-abschnitt" id="problem">
         <div className="teo-innen">
-          <h2 className="ts-zentriert-text ts-zweizeilig">
-            <span>Weniger Zeit für Handwerker.</span> <span className="ts-blau">Mehr Zeit für die Verwaltung.</span>
-          </h2>
-          <div className="ts-vorher">
-            <div className="ts-vorher__karte">
-              <h3>Ohne teo</h3>
-              <ul>
-                {HEUTE.map((t) => (
-                  <li key={t}>
-                    <span className="ts-vorher__zeichen ts-vorher__zeichen--nein" aria-hidden="true">
-                      <X size={14} strokeWidth={2.5} />
-                    </span>
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="ts-vorher__karte ts-vorher__karte--teo">
-              <h3>Mit teo</h3>
-              <ul>
-                {MIT_TEO.map((t) => (
-                  <li key={t}>
-                    <span className="ts-vorher__zeichen" aria-hidden="true">
-                      <Check size={14} strokeWidth={3} />
-                    </span>
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          <h2 className="ts-zentriert-text">Ein Wasserschaden, von Montag bis Freitag</h2>
+          <p className="ts-warum__satz">So läuft ein typischer Fall bei uns. Sie geben ihn einmal ab und sehen jeden Schritt.</p>
+          <TeoFallVerlauf mitKnopf={false} />
         </div>
       </section>
 
       <section className="ts-abschnitt ts-abschnitt--eng ts-abschnitt--warm" id="start">
         <div className="teo-innen">
-          <h2 className="ts-zentriert-text ts-zweizeilig">
-            <span>So starten wir.</span> <span className="ts-blau">In drei Schritten.</span>
-          </h2>
+          <h2 className="ts-zentriert-text">So fangen wir an</h2>
           <ol className="ts-start">
             {START.map((st, i) => (
               <li key={st.titel}>
@@ -144,7 +114,7 @@ export default function VerwaltungPage() {
       <section className="ts-abschnitt" id="faq">
         <div className="teo-innen">
           <div className="ts-faq">
-            <h2 className="ts-zentriert-text">Häufige Fragen.</h2>
+            <h2 className="ts-zentriert-text">Häufige Fragen</h2>
             <div className="teo-faq ts-faq__liste">
               {TEO_FAQ.slice(0, 5).map((f, i) => (
                 <details key={f.frage} open={i === 0}>
