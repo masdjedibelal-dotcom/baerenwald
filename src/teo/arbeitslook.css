@@ -234,3 +234,20 @@ html .ap-wl .list-row .lc-desk:last-child { white-space: nowrap; }
   html .ap-wl .btn.btn.btn.sm:not(.icon) { height: 30px; min-height: 30px; padding: 0 12px; font-size: 13px; }
 }
 html .ap-wl .portal-bell-trigger.portal-bell-trigger.portal-bell-trigger { width: 32px !important; height: 32px !important; min-width: 32px !important; border-radius: 8px !important; box-shadow: none !important; }
+
+/* Stift und andere Knopf-Icons im Kartenkopf sichtbar (website-look blendet Titel-Icons aus) */
+html .ap-wl .card-h .btn .mock-icon { display: inline-flex !important; }
+
+/* Blätter (ApSheet) hängen an <body>, also außerhalb von .ap-wl: Knöpfe wie in der Seite */
+html body:has(.ap-wl) .ap-sheet { font-family: var(--font-teo-app), -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
+html body:has(.ap-wl) .ap-sheet .btn.btn.btn { border-radius: 8px; font-weight: 600; box-shadow: none; }
+html body:has(.ap-wl) .ap-sheet .btn.btn.btn:not(.icon):not(.sm):not(.editor-sheet__icon-btn) { height: 34px; min-height: 34px; padding: 0 14px; font-size: 14px; }
+html body:has(.ap-wl) .ap-sheet .btn.btn.btn.secondary { background: var(--card, #fff); border: 1px solid var(--teo-linie, #dce4ee); color: var(--teo-navy, #0b1f3a); }
+html body:has(.ap-wl) .ap-sheet .btn.btn.btn.secondary:hover:not(:disabled) { background: var(--teo-grund, #f7f9fc); }
+html body:has(.ap-wl) .ap-sheet .editor-sheet__icon-btn.btn.btn { width: 32px; height: 32px; min-width: 32px; padding: 0; border-radius: 8px; background: transparent; border: 1px solid var(--teo-linie, #dce4ee); }
+html body:has(.ap-wl) .ap-sheet .ap-sheet__speichern-oben.btn.btn { border-radius: 8px !important; }
+html body:has(.ap-wl) .ap-sheet .editor-sheet__icon-btn.editor-sheet__icon-btn.editor-sheet__icon-btn { border-radius: 8px !important; }
+/* Dunkelmodus: Hauptknopf im Blatt wie in der Seite (hell mit Navy-Schrift) */
+:root[data-theme='dark'] body:has(.ap-wl) .ap-sheet .btn.btn.btn.primary { background: #e6edf5; border-color: #e6edf5; color: #0b1f3a; }
+:root[data-theme='dark'] body:has(.ap-wl) .ap-sheet .btn.btn.btn.primary .mock-icon { color: #0b1f3a; }
+:root[data-theme='dark'] body:has(.ap-wl) .ap-sheet .btn.btn.btn.secondary { background: transparent; border-color: #233247; color: #e6edf5; }
