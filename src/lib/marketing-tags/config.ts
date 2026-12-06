@@ -7,8 +7,8 @@ import { istTeo } from "@/lib/marke";
 const TEO_TAGS = {
   /** Meta Events Manager → Datensatz „Servus TEO Website“ (Business-Portfolio Servus TEO) */
   metaPixelId: "2389639858492052",
-  /** Google-Tag (GA4 „G-…“ oder Google Ads „AW-…“); mehrere mit Komma */
-  googleTagIds: "",
+  /** Google Analytics 4 → Konto/Property „Servus TEO“, Webstream servus-teo.de; später ggf. „AW-…“ mit Komma */
+  googleTagIds: "G-NKWTM0SNQL",
   /** LinkedIn Campaign Manager → Insight Tag → Partner-ID */
   linkedinPartnerId: "",
 };

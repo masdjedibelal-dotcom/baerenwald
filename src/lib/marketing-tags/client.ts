@@ -63,8 +63,8 @@ function ladeGoogle(ids: string[]): void {
     ad_personalization: "granted",
   });
   window.gtag("js", new Date());
-  // Seitenaufrufe senden wir selbst (Next-Navigation ohne Neuladen)
-  for (const id of ids) window.gtag("config", id, { send_page_view: false });
+  // Seitenaufrufe zählt Google selbst (erster Aufruf + „Optimierte Analysen“ bei Seitenwechsel)
+  for (const id of ids) window.gtag("config", id);
   script(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ids[0])}`);
 }
 
@@ -96,10 +96,6 @@ export function ladeMarketingTags(): boolean {
 export function marketingSeitenaufruf(): void {
   if (!geladen) return;
   window.fbq?.("track", "PageView");
-  window.gtag?.("event", "page_view", {
-    page_location: window.location.href,
-    page_title: document.title,
-  });
   // LinkedIn zählt Seitenaufrufe beim Laden selbst; bei Next-Navigation erneut melden
   window.lintrk?.("track");
 }
