@@ -10,7 +10,8 @@ import { formatDatum, formatEuro } from '@/lib/shared-domain/geld-datum'
 import { createClient } from '@/lib/supabase/server'
 import { ladeApKontext } from '@/teo/arbeitsplatz/kontext'
 import { ladeMitteilungen, ladeObjektDokumente } from '@/teo/arbeitsplatz/daten/haus'
-import { TeoKontoMenue, teoKuerzel } from '@/components/shared/TeoKontoMenue'
+import { TeoKontoMenue } from '@/components/shared/TeoKontoMenue'
+import { teoKuerzel } from '@/lib/teo-kuerzel'
 import { HausInfo } from '@/teo/mein/HausInfo'
 import { MeinVorgaengeListe } from '@/teo/mein/MeinVorgaengeListe'
 import { ladeEigentuemerObjekte, ladeHausPlaene, ladeMeineMeldungen } from '@/teo/mein/mein-daten'
@@ -85,8 +86,9 @@ export default async function MeinSeite() {
                   </h1>
                   <div className="mieter-wl-objekt-item-meta">{o.adresse}</div>
                 </div>
-                {/* Eigentümer melden direkt (gleicher geführter Ablauf wie die Verwaltung) */}
-                <MieterWlBtn href={`/mein/neu?objekt=${o.id}`} className="mein-melden">
+                {/* Eigentümer melden direkt (gleicher geführter Ablauf wie die Verwaltung).
+                    Ein Hauptknopf je Seite: bei mehreren Häusern sind die Knöpfe in den Karten neutral */}
+                <MieterWlBtn href={`/mein/neu?objekt=${o.id}`} className="mein-melden" kind={objekte.length > 1 ? 'ghost' : 'primary'}>
                   Neue Anfrage
                 </MieterWlBtn>
               </div>

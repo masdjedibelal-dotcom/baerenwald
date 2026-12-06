@@ -95,15 +95,4 @@ export function TeoKontoMenue({
   );
 }
 
-export function teoKuerzel(name: string | null | undefined, fallback = "T"): string {
-  return (
-    (name ?? "")
-      .trim()
-      .split(/\s+/)
-      .filter(Boolean)
-      .map((t) => t[0])
-      .join("")
-      .slice(0, 2)
-      .toUpperCase() || fallback
-  );
-}
+export { teoKuerzel } from "@/lib/teo-kuerzel";

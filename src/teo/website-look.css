@@ -494,6 +494,9 @@
 .ap-melden__schalter.is-an .ap-melden__schalter-knopf::after { transform: translateX(18px); }
 .ap-melden__fuss { position: sticky; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); margin-top: 6px; }
 .ap-melden__fuss .btn { width: 100%; height: 52px; border-radius: 999px; font-size: 16px; font-weight: 700; }
+/* MeinTEO „Neue Anfrage“: ohne Seitenleiste, also eine Spalte (sonst landet der Inhalt in der 248-px-Menüspalte) */
+.app.ap-wl.ap-mein-neu { grid-template-columns: 1fr; }
+.ap-mein-neu .page-inner { max-width: 720px; margin-inline: auto; }
 .ap-mein-neu .ap-melden__fuss { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
 .ap-mein-neu .page-inner { padding-top: max(20px, env(safe-area-inset-top, 0px)); }
 /* Startseite: Hinweis-Box „Schaden per E-Mail melden“ — Adresse, rechts Kopieren und E-Mail schreiben */
