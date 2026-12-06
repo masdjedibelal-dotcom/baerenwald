@@ -1,4 +1,5 @@
 import { SITE_CONFIG } from "@/lib/config";
+import { MARKE } from "@/lib/marke";
 
 const JSON_LD_CONTEXT = "https://schema.org";
 const BASE_URL = "https://baerenwaldmuenchen.de";
@@ -236,11 +237,9 @@ export function articleSchema(input: {
 
 /**
  * Servus TEO: Firmenangaben für Google (HomeAndConstructionBusiness), siteweit im Root-Layout.
- * `sameAs` ergänzen, sobald Google-Unternehmensprofil, LinkedIn usw. angelegt sind.
+ * `sameAs` = öffentliche Profile aus MARKE.profile (dort pflegen).
  */
-export const TEO_PROFILE: string[] = [
-  "https://www.facebook.com/profile.php?id=61597345976754",
-];
+export const TEO_PROFILE: string[] = MARKE.profile.map((p) => p.url);
 
 export function teoLocalBusinessSchema(leistungen: string[]): Record<string, unknown> {
   return {

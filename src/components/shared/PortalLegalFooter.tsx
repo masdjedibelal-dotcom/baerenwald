@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { CookieSettingsLink } from "@/components/consent/CookieSettingsLink";
 import { MeldeServiceByLine } from "@/components/melden/MeldeServiceByLine";
+import { ProfilLogos } from "@/components/teo/ProfilLogos";
 import { cn } from "@/lib/utils";
 
 export function PortalLegalFooter({
@@ -56,6 +57,7 @@ export function PortalLegalFooter({
         </span>
         <CookieSettingsLink className="underline-offset-2 hover:text-text-secondary hover:underline" />
       </nav>
+      <ProfilLogos className="profil-logos--portal" size={16} />
       {showServiceBy ? (
         <MeldeServiceByLine className="mt-2 block" />
       ) : null}

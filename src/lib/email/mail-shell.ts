@@ -5,7 +5,7 @@ import { MAIL_COLORS } from "@/lib/tokens/mail-colors";
  */
 import { SITE_CONFIG } from "@/lib/config";
 import { MAIL_LOGO_URL_GREEN } from "@/lib/email/mail-logo-inline";
-import { istTeo, MARKE } from "@/lib/marke";
+import { istTeo, MARKE, markenProfilMailHtml } from "@/lib/marke";
 
 function esc(s: string): string {
   return s
@@ -169,6 +169,7 @@ ${o.pre}
 </td></tr>
 <tr><td style="padding:20px 8px 0;font-family:${TEO_SCHRIFT};">
   ${o.footerMain}
+  ${markenProfilMailHtml()}
   ${o.disclaimer}
   <p style="margin:12px 0 0;line-height:0;"><span style="display:inline-block;width:6px;height:6px;border-radius:3px;background:#E8A317;"></span></p>
 </td></tr>
