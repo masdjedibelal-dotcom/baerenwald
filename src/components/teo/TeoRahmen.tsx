@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { TeoScrollKopf } from "@/components/teo/TeoScrollKopf";
 import { TeoAkquiseBesuch } from "@/components/teo/TeoAkquiseBesuch";
+import { TeoAbschnittMessung } from "@/components/teo/TeoAbschnittMessung";
 
 import { CookieSettingsLink } from "@/components/consent/CookieSettingsLink";
 import { SITE_CONFIG } from "@/lib/config";
@@ -95,6 +96,7 @@ export function TeoRahmen({ children }: { children: ReactNode }) {
   return (
     <div className="teo-site">
       <TeoAkquiseBesuch />
+      <TeoAbschnittMessung />
       <TeoScrollKopf />
       <TeoKopf />
       <main>{children}</main>
