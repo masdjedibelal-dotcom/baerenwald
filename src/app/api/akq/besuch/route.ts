@@ -48,17 +48,32 @@ export async function POST(req: Request) {
 
   // Neuer Besuch
   if (!b.besuch) {
+    // Mail-Scanner rufen kurz nach der Zustellung alle Links fast gleichzeitig auf (Klick-Bündel).
+    // Ein Besuch bis 5 Min. danach ohne echten Klick ist dann der Scanner, kein Mensch.
+    const { data: kl } = await supabaseAdmin
+      .from("akquise_mail_ereignisse")
+      .select("zeit, link, automatisch")
+      .eq("verwaltung_id", verwaltungId)
+      .eq("typ", "klick")
+      .gte("zeit", new Date(Date.now() - 5 * 60 * 1000).toISOString());
+    const klicks = (kl ?? []) as Array<{ zeit: string; link: string | null; automatisch: boolean }>;
+    const buendel = (k: { zeit: string; link: string | null }) =>
+      klicks.some((x) => x !== k && x.link !== k.link && Math.abs(Date.parse(x.zeit) - Date.parse(k.zeit)) < 3000);
+    const auto = klicks.filter((k) => k.automatisch || buendel(k));
+    const automatisch = auto.length > 0 && auto.length === klicks.length;
     const { data: neu, error: e1 } = await supabaseAdmin
       .from("akquise_web_besuche")
-      .insert({ verwaltung_id: verwaltungId, seiten: [seite], mit_einwilligung: Boolean(b.einwilligung) })
+      .insert({ verwaltung_id: verwaltungId, seiten: [seite], mit_einwilligung: Boolean(b.einwilligung), automatisch })
       .select("id")
       .single();
     if (e1) console.error("[akq-besuch] neu:", e1.message);
-    const { error: e2 } = await supabaseAdmin
-      .from("akquise_verwaltungen")
-      .update({ web_besuche: ((v as { web_besuche: number }).web_besuche ?? 0) + 1, web_zuletzt: jetzt, interesse_zuletzt: jetzt })
-      .eq("id", verwaltungId);
-    if (e2) console.error("[akq-besuch] zähler:", e2.message);
+    if (!automatisch) {
+      const { error: e2 } = await supabaseAdmin
+        .from("akquise_verwaltungen")
+        .update({ web_besuche: ((v as { web_besuche: number }).web_besuche ?? 0) + 1, web_zuletzt: jetzt, interesse_zuletzt: jetzt })
+        .eq("id", verwaltungId);
+      if (e2) console.error("[akq-besuch] zähler:", e2.message);
+    }
     return NextResponse.json({ besuch: (neu as { id: string } | null)?.id ?? null });
   }
 
@@ -90,7 +105,8 @@ export async function POST(req: Request) {
   const { data: alle } = await supabaseAdmin
     .from("akquise_web_besuche")
     .select("sekunden, scroll_max, abschnitte")
-    .eq("verwaltung_id", verwaltungId);
+    .eq("verwaltung_id", verwaltungId)
+    .eq("automatisch", false);
   const liste = (alle ?? []) as Array<{ sekunden: number; scroll_max: number; abschnitte: string[] }>;
   const { error: e5 } = await supabaseAdmin
     .from("akquise_verwaltungen")
