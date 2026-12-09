@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { TeoScrollKopf } from "@/components/teo/TeoScrollKopf";
+import { TeoAkquiseBesuch } from "@/components/teo/TeoAkquiseBesuch";
 
 import { CookieSettingsLink } from "@/components/consent/CookieSettingsLink";
 import { SITE_CONFIG } from "@/lib/config";
@@ -93,6 +94,7 @@ function TeoFuss() {
 export function TeoRahmen({ children }: { children: ReactNode }) {
   return (
     <div className="teo-site">
+      <TeoAkquiseBesuch />
       <TeoScrollKopf />
       <TeoKopf />
       <main>{children}</main>

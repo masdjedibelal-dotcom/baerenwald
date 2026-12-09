@@ -440,6 +440,26 @@ function Inhalt() {
         </p>
       ) : null}
 
+      {istTeo ? (
+        <p id="akquise-mails">
+          <strong>E-Mails an Hausverwaltungen und persönliche Links</strong> — Unsere E-Mails an
+          Hausverwaltungen versenden wir über Resend. Dabei wird ausgewertet, ob eine E-Mail
+          zugestellt und geöffnet wurde und ob ein Link darin angeklickt wurde (Zeitpunkt; bei
+          Klicks zusätzlich Browser-Kennung und ein gekürzter Teil der IP-Adresse, um automatische
+          Aufrufe durch Virenscanner zu erkennen). Der Link zu unserer Website enthält eine
+          Kennung des jeweiligen Unternehmens. Rufen Sie die Website darüber auf, speichern wir
+          den Besuch; die Kennung wird sofort aus der Adresse entfernt, ein Cookie wird dafür nicht
+          gesetzt. Nur wenn Sie Statistik-Cookies zugestimmt haben, erfassen wir zusätzlich die
+          Lesedauer, wie weit Sie gescrollt haben und welche Abschnitte Sie angesehen haben, und
+          merken uns die Kennung für die Dauer der Sitzung (Session Storage). Die Daten nutzen wir
+          nur, um unsere Ansprache von Geschäftskunden auszuwerten, und löschen sie spätestens nach
+          12 Monaten oder wenn Sie widersprechen. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO
+          (berechtigtes Interesse an der Auswertung unserer Werbung bei Geschäftskunden), für die
+          Lesedauer Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG (Einwilligung). Widerspruch
+          jederzeit formlos an {MARKE.firma.email}.
+        </p>
+      ) : null}
+
       <strong id="web-push">10. Web-Push-Benachrichtigungen (VAPID)</strong>
       <p>
         Im Kunden- und Partner-Portal sowie im CRM können optionale Browser-Push-Nachrichten
@@ -592,7 +612,7 @@ function Inhalt() {
 export default function DatenschutzPage() {
   if (istTeo) {
     return (
-      <TeoRechtsSeite titel="Datenschutzerklärung" stand="Stand: 6. Dezember 2026">
+      <TeoRechtsSeite titel="Datenschutzerklärung" stand="Stand: 9. Dezember 2026">
         <Inhalt />
       </TeoRechtsSeite>
     );
