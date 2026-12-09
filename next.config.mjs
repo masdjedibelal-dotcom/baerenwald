@@ -89,6 +89,8 @@ const nextConfig = {
           { source: "/leistungen", destination: "/#leistungen", permanent: false },
           // Anfrage heißt bei TEO /kontakt; alte /rechner-Links (Briefe, Mails) bleiben gültig, ?l= / ?s= bleiben erhalten
           { source: "/rechner", destination: "/kontakt", permanent: false },
+          // Kampagnenseite /verwaltung (Brief-QR, Akquise-Mail, Meta-Anzeigen) → Startseite; ?utm_… bleibt erhalten
+          { source: "/verwaltung", destination: "/", permanent: false },
         ])
       : [];
     // Bärenwald: Service-, Notdienst- und Vermittlungsangebote eingestellt (Nov. 2026) — alte Adressen weiterleiten

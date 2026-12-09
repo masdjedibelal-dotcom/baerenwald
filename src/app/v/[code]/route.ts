@@ -11,12 +11,12 @@ const BOT = /bot|crawl|spider|preview|facebookexternalhit|whatsapp|slack|telegra
 
 /**
  * Servus TEO: Ziel der QR-Codes auf den Briefen (servus-teo.de/v/<code>).
- * Meldet den Scan per Mail an uns (ohne Cookies, ohne Daten des Besuchers) und leitet auf /verwaltung weiter.
+ * Meldet den Scan per Mail an uns (ohne Cookies, ohne Daten des Besuchers) und leitet auf die Startseite weiter.
  * Die Quelle „Brief Nr.“ steht in den UTM-Parametern; Pixel/Analytics lesen sie nur nach Einwilligung.
  */
 export async function GET(req: Request, { params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
-  const ziel = new URL("/verwaltung", req.url);
+  const ziel = new URL("/", req.url);
   if (!istTeo) return NextResponse.redirect(new URL("/", req.url), 302);
 
   const nr = BRIEF_CODES[code.toLowerCase()];

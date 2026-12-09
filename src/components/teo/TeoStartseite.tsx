@@ -44,7 +44,7 @@ import "@/app/teo-start.css";
 
 /** Was teo ist und was Sie davon haben (Generalunternehmer mit eigener Software). */
 const VORTEILE = [
-  { icon: Network, bild: "netzwerk", titel: "Eigene Handwerker und Partnernetz", text: "Vieles machen wir selbst. Für alles andere haben wir geprüfte Betriebe in München." },
+  { icon: Network, bild: "netzwerk", titel: "Eigene Handwerker und Partnernetz", text: "Wir sind keine Vermittlungsplattform: Vieles machen wir mit eigenen Leuten selbst, für alles andere haben wir geprüfte Betriebe in München." },
   { icon: ShieldCheck, bild: "schild", titel: "Gewährleistung durch uns", text: "Ihr Vertragspartner sind immer wir. Wir nehmen jede Arbeit ab. Kommt ein Schaden wieder, reicht ein Klick auf „Wieder aufgetreten“." },
   { icon: ReceiptText, bild: "rechnung", titel: "Keine Gebühren, kein Aufschlag", text: "Sie zahlen den Preis eines Fachbetriebs. Für die Koordination berechnen wir nichts extra." },
 ] as const;
@@ -168,7 +168,7 @@ export function TeoStartseite() {
             <span className="ts-hero__zeile ts-hero__zeile--lang ts-blau">für Hausverwaltungen.</span>{" "}
             <span className="ts-hero__zeile ts-hero__zeile--klein">In und rund um München.</span>
           </h1>
-          <p className="ts-hero__satz">Sie geben einen Schaden einmal an uns weiter. Um alles Weitere kümmern wir uns, vom Termin mit dem Mieter bis zur Abnahme. Den Stand sehen Sie jederzeit im Portal.</p>
+          <p className="ts-hero__satz">Wir sind Handwerksbetrieb und Generalunternehmer: Wir arbeiten selbst mit und holen bei Bedarf geprüfte Fachbetriebe dazu. Sie geben einen Schaden einmal an uns weiter, um alles Weitere kümmern wir uns bis zur Abnahme. Den Stand sehen alle Beteiligten jederzeit im Portal.</p>
           <div className="teo-aktionen ts-zentriert">
             <Link href={TEO_LINK_ANFRAGE} className="teo-btn">
               Kontakt aufnehmen

@@ -5,7 +5,7 @@ import { TEO_LINK_ANFRAGE } from "@/components/teo/TeoRahmen";
 /** Ein typischer Wasserschaden, Schritt für Schritt (statt Vergleichskarten „ohne/mit“). */
 const VERLAUF = [
   { wann: "Montag, 7:40", wer: "Mieterin", text: "Meldet einen Wasserfleck an der Treppenhausdecke, per QR-Code im Haus, mit Foto." },
-  { wann: "Montag, 8:10", wer: "teo", text: "Ruft die Mieterin zurück und schickt den Installateur. Die Verwaltung sieht die Meldung im Portal." },
+  { wann: "Montag, 8:10", wer: "teo", text: "Prüft die Meldung und schickt den Installateur. Die Verwaltung sieht die Meldung im Portal." },
   { wann: "Montag, 11:00", wer: "Installateur", text: "Findet die undichte Leitung in der Wohnung darüber und dichtet sie ab. Fotos liegen im Vorgang." },
   { wann: "Dienstag", wer: "teo", text: "Stellt die Trocknung auf. Die Unterlagen für die Versicherung sind schon zusammengestellt." },
   { wann: "Freitag", wer: "Maler", text: "Streicht die Decke. Wir nehmen ab, mit Fotos, und schicken eine Rechnung." },
