@@ -159,26 +159,47 @@ export const TEO_LEISTUNGEN: TeoLeistung[] = [
   },
   {
     slug: "sanierung-mehrfamilienhaus-muenchen",
-    metaTitel: "Sanierung Mehrfamilienhaus München – alle Gewerke",
+    metaTitel: "Sanierung Mehrfamilienhaus München – mit Vergleichsangeboten",
     beschreibung:
-      "Sanierung im Mehrfamilienhaus in München: Dach, Fassade, Bad und Leitungen aus einer Hand. Ein Angebot für alle Gewerke, Fortschritt mit Fotos.",
+      "Sanierung im Mehrfamilienhaus in München: Begutachtung, Leistungsverzeichnis, vergleichbare Angebote aus unserem Netzwerk und Ausführung aus einer Hand.",
     name: "Sanierung Mehrfamilienhaus",
-    titel: "Sanierung im Mehrfamilienhaus: ein Angebot für alle Gewerke",
+    titel: "Sanierung im Mehrfamilienhaus: von den Vergleichsangeboten bis zur Abnahme",
     kurz:
-      "Ob Dach, Fassade, Bad oder Leitungen: Sie bekommen ein Angebot für alle Gewerke und einen Ansprechpartner für die ganze Maßnahme. Den Fortschritt sehen Sie mit Fotos im Tagebuch.",
+      "Ob Dach, Fassade, Bad oder Leitungen: Wir begutachten, schreiben ein Leistungsverzeichnis und holen Vergleichsangebote ein. Alle Angebote haben denselben Umfang, so können Sie und Ihre Eigentümer sie einfach vergleichen. Ein Angebot kommt immer direkt von uns als Generalunternehmer. Führen wir aus, haben Sie einen Ansprechpartner für die ganze Maßnahme.",
     uebernehmen: [
-      "Aufnahme vor Ort und Angebot für alle Gewerke",
-      "Planung der Reihenfolge und Abstimmung der Betriebe",
-      "Information der Mieter über Termine und Einschränkungen",
-      "Abnahme und Dokumentation für Eigentümer und Unterlagen",
+      "Begutachtung vor Ort: Ursache, Umfang und Dringlichkeit mit Fotos",
+      "Leistungsverzeichnis, damit alle Angebote vergleichbar sind",
+      "Vergleichsangebote aus unserem Partnernetz, Betriebe geprüft nach Qualität, Schnelligkeit und Verfügbarkeit",
+      "Ausführung mit Abstimmung aller Gewerke, Information der Mieter und Abnahme",
+      "Auf Wunsch Bauleitung, wenn die WEG einen anderen Betrieb aus den Angeboten beauftragt",
     ],
     gewerke: ["Dach", "Fassade", "Gerüst", "Maler", "Bad", "Leitungen", "Fenster & Türen"],
-    ablauf: ABLAUF_STANDARD,
-    vorteile: VORTEILE_STANDARD,
+    ablauf: [
+      { titel: "Begutachtung", text: "Wir sehen uns die Maßnahme vor Ort an und halten Umfang und Dringlichkeit mit Fotos fest." },
+      { titel: "Leistungsverzeichnis", text: "Gleiche Positionen und Mengen für alle Bieter, damit die Angebote vergleichbar sind." },
+      { titel: "Vergleichsangebote", text: "Wir fragen in unserem Partnernetz an. Die Angebote kommen strukturiert nach demselben Leistungsverzeichnis, eines davon direkt von uns als Generalunternehmer." },
+      { titel: "Beschluss", text: "Die Eigentümerversammlung entscheidet. Auf Wunsch sind wir dabei und beantworten Fragen." },
+      { titel: "Ausführung und Abnahme", text: "Über uns mit einem Vertrag und einer Rechnung, jeder Schritt mit Fotos im Tagebuch, digitale Abnahme vor Ort." },
+    ],
+    vorteile: [
+      "Vergleichbare Angebote statt drei Angebote mit unterschiedlichem Umfang.",
+      "Eine Empfehlung, mit der Sie in die Eigentümerversammlung gehen können.",
+      "Ein Ansprechpartner und ein Vertrag, auch wenn mehrere Gewerke beteiligt sind.",
+      "Der Fortschritt ist für Verwaltung und Beirat sichtbar, mit Fotos und Terminen.",
+    ],
     faq: [
       {
-        frage: "Können wir mit dem Angebot in die Eigentümerversammlung gehen?",
-        antwort: "Ja. Das Angebot ist nach Gewerken und Positionen aufgebaut und lässt sich mit anderen Angeboten vergleichen.",
+        frage: "Was kosten die Vergleichsangebote?",
+        antwort:
+          "Begutachtung, Leistungsverzeichnis und das Einholen der Angebote gibt es als Pauschale auf Anfrage. Führen wir die Maßnahme aus, verrechnen wir sie. Provisionen von Handwerkern nehmen wir nicht.",
+      },
+      {
+        frage: "Können wir mit dem Ergebnis in die Eigentümerversammlung gehen?",
+        antwort: "Ja. Weil alle Angebote nach demselben Leistungsverzeichnis aufgebaut sind, lassen sie sich Position für Position vergleichen. So stimmen Sie sich einfacher mit Ihren Eigentümern ab.",
+      },
+      {
+        frage: "Müssen wir dann über teo beauftragen?",
+        antwort: "Nein. Die WEG entscheidet frei. Beauftragt sie einen anderen Betrieb aus den Angeboten direkt, können Sie unsere Bauleitung dazubuchen.",
       },
       {
         frage: "Wer koordiniert Gerüst, Dach und Maler?",
@@ -186,7 +207,7 @@ export const TEO_LEISTUNGEN: TeoLeistung[] = [
       },
     ],
     ratgeber: ["sanierung-weg-vergleichsangebote", "instandhaltung-wer-zahlt"],
-    anfrage: { text: "Sie brauchen ein Angebot für eine Sanierung?", situation: "angebote" },
+    anfrage: { text: "Sie brauchen Vergleichsangebote für eine Sanierung?", situation: "angebote" },
   },
   {
     slug: "wartung-pruefpflichten-wohnanlage",

@@ -508,3 +508,18 @@
 .ap-schadenmail__knopf { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--teo-linie); background: #ffffff; color: var(--teo-navy); cursor: pointer; }
 .ap-melden__schalter .ap-melden__label { text-align: left; }
 .ap-melden__fuss .btn { justify-content: center; text-align: center; }
+
+/* Leistung „Vergleichsangebote“: drei Schritte + Ihr Vorteil über dem Formular */
+.ap-va { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 18px; }
+.ap-va__schritte { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .ap-va__schritte { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ap-va__schritte li { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px; border: 1px solid var(--teo-linie); border-radius: 12px; background: var(--teo-weiss, #fff); min-width: 0; }
+.ap-va__icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--teo-blau-bg, #eaf0f8); color: var(--teo-blau); margin-bottom: 4px; }
+.ap-va__nr { position: absolute; top: 12px; right: 14px; font-size: 12px; font-weight: 700; color: var(--teo-text-2); }
+.ap-va__schritte b { font-size: 14px; font-weight: 600; color: var(--teo-navy); }
+.ap-va__schritte span:last-child { font-size: 13px; line-height: 1.45; color: var(--teo-text-2); }
+.ap-va__vorteile { padding: 14px; border-radius: 12px; background: var(--teo-blau-bg, #eaf0f8); }
+.ap-va__vorteile b { font-size: 14px; font-weight: 600; color: var(--teo-navy); }
+.ap-va__vorteile ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ap-va__vorteile li { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; line-height: 1.45; color: var(--teo-navy); }
+.ap-va__vorteile li > :first-child { flex: none; margin-top: 2px; color: var(--teo-blau); }

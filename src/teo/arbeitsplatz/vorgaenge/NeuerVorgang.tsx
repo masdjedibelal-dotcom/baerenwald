@@ -12,9 +12,23 @@ import { TEO_PAKETE, teoPaket } from '@/teo/leistungen/pakete'
 
 const MAX_FOTOS = 8
 
+/** Vergleichsangebote: so läuft es, was die Verwaltung davon hat, welche Maßnahme. */
+const VA_SCHRITTE = [
+  { icon: 'send', titel: 'Sie fragen an', text: 'Kurz beschreiben, Fotos dazu. Unterlagen wie Gutachten oder alte Angebote schicken Sie uns einfach per Mail.' },
+  { icon: 'message', titel: 'Wir melden uns', text: 'Bei Fragen rufen wir an und sehen uns die Maßnahme bei Bedarf vor Ort an.' },
+  { icon: 'users', titel: 'Wir fragen an', text: 'In unserem Partnernetz holen wir Angebote ein. Ein Angebot kommt immer direkt von uns als Generalunternehmer.' },
+] as const
+const VA_VORTEILE = [
+  'Die Angebote kommen strukturiert, mit einheitlichem Leistungsverzeichnis. So sind sie vergleichbar.',
+  'Wir prüfen die Betriebe nach Qualität, Schnelligkeit und Verfügbarkeit.',
+  'Sie haben weniger Arbeit und stimmen sich einfacher mit Ihren Eigentümern ab.',
+] as const
+const VA_MASSNAHMEN = ['Dach', 'Fassade', 'Fenster & Türen', 'Bad & Leitungen', 'Heizung', 'Elektro', 'Treppenhaus & Malerarbeiten', 'Außenanlagen', 'Etwas anderes'] as const
+
 /** Website-Icons der Leistungen (Lucide) → Tabler-Namen im Arbeitsplatz-Kit */
 const PAKET_TABLER: Record<string, string> = {
   'search-check': 'search',
+  files: 'files',
   droplets: 'droplet',
   wrench: 'tool',
   'key-round': 'key',
@@ -63,6 +77,9 @@ export function NeuerVorgang({
   const [dringend, setDringend] = useState(false)
   const [kontaktName, setKontaktName] = useState('')
   const [kontaktTelefon, setKontaktTelefon] = useState('')
+  const [massnahme, setMassnahme] = useState('')
+  const [bisWann, setBisWann] = useState('')
+  const istVa = paket?.id === 'vergleichsangebote'
   const [dateien, setDateien] = useState<File[]>([])
   const [fehler, setFehler] = useState<string | null>(null)
   const [laeuft, starten] = useTransition()
@@ -94,7 +111,16 @@ export function NeuerVorgang({
           return
         }
       }
-      const text = paket ? [`Leistung: ${paket.titel}`, beschreibung.trim()].filter(Boolean).join('\n\n') : beschreibung
+      const text = paket
+        ? [
+            `Leistung: ${paket.titel}`,
+            istVa && massnahme ? `Maßnahme: ${massnahme}` : null,
+            istVa && bisWann.trim() ? `Bis wann: ${bisWann.trim()}` : null,
+            beschreibung.trim(),
+          ]
+            .filter(Boolean)
+            .join('\n\n')
+        : beschreibung
       const r = await vorgangAnlegen({ objektId, einheit, bereich, beschreibung: text, dringend, kontaktName, kontaktTelefon, fotos, ...(paket ? { leistung: paket.id } : {}) })
       if (!r.ok) {
         setFehler(r.fehler)
@@ -203,19 +229,69 @@ export function NeuerVorgang({
 
       {schritt === 'details' ? (
         <>
-          <h1 className="ap-melden__frage">{paket ? paket.titel : 'Was ist passiert?'}</h1>
+          <h1 className="ap-melden__frage">{istVa ? 'Vergleichsangebote anfragen' : paket ? paket.titel : 'Was ist passiert?'}</h1>
           <p className="ap-melden__unter">
             {[objektName, paket ? null : MELDE_BEREICHE.find((b) => b.id === bereich)?.label].filter(Boolean).join(' · ')}
           </p>
+          {istVa ? (
+            <div className="ap-va">
+              <ol className="ap-va__schritte">
+                {VA_SCHRITTE.map((v, i) => (
+                  <li key={v.titel}>
+                    <span className="ap-va__icon" aria-hidden>
+                      <MockIcon ctx="default" n={v.icon} size={18} />
+                    </span>
+                    <span className="ap-va__nr">{i + 1}</span>
+                    <b>{v.titel}</b>
+                    <span>{v.text}</span>
+                  </li>
+                ))}
+              </ol>
+              <div className="ap-va__vorteile">
+                <b>Ihr Vorteil</b>
+                <ul>
+                  {VA_VORTEILE.map((v) => (
+                    <li key={v}>
+                      <MockIcon ctx="default" n="check" size={16} />
+                      <span>{v}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ) : null}
           <div className="ap-melden__felder">
-            <MockField label={paket ? 'Notiz (optional)' : 'Beschreibung'} required={!paket} full>
+            {istVa ? (
+              <MockField label="Welche Maßnahme?" required full>
+                <MockSelect value={massnahme} onChange={(e) => setMassnahme(e.target.value)}>
+                  <option value="">Bitte wählen</option>
+                  {VA_MASSNAHMEN.map((m) => (
+                    <option key={m} value={m}>
+                      {m}
+                    </option>
+                  ))}
+                </MockSelect>
+              </MockField>
+            ) : null}
+            <MockField label={istVa ? 'Was soll gemacht werden?' : paket ? 'Notiz (optional)' : 'Beschreibung'} required={!paket || istVa} full>
               <MockTextarea
                 value={beschreibung}
                 onChange={(e) => setBeschreibung(e.target.value)}
                 rows={4}
-                placeholder={paket ? 'Was sollen wir wissen? Zum Beispiel Termin, Zugang oder Umfang.' : 'Was ist kaputt, seit wann, wo genau?'}
+                placeholder={
+                  istVa
+                    ? 'Zum Beispiel: Dach undicht über der Dachgeschosswohnung, Eindeckung von 1975, der Beirat möchte erneuern.'
+                    : paket
+                      ? 'Was sollen wir wissen? Zum Beispiel Termin, Zugang oder Umfang.'
+                      : 'Was ist kaputt, seit wann, wo genau?'
+                }
               />
             </MockField>
+            {istVa ? (
+              <MockField label="Bis wann brauchen Sie die Angebote?" full>
+                <MockInput value={bisWann} onChange={(e) => setBisWann(e.target.value)} placeholder="Zum Beispiel: Eigentümerversammlung am 12. März" />
+              </MockField>
+            ) : null}
             {einheitenHier.length ? (
               <MockField label="Wohnung / Einheit" full>
                 <MockSelect value={einheit} onChange={(e) => setEinheit(e.target.value)}>
@@ -269,9 +345,9 @@ export function NeuerVorgang({
               kind="primary"
               type="button"
               onClick={absenden}
-              disabled={laeuft || !objektId || (!paket && beschreibung.trim().length < 5)}
+              disabled={laeuft || !objektId || ((!paket || istVa) && beschreibung.trim().length < 5) || (istVa && !massnahme)}
             >
-              {laeuft ? 'Wird gesendet …' : paket ? 'Anfragen' : 'An TEO geben'}
+              {laeuft ? 'Wird gesendet …' : istVa ? 'Vergleichsangebote anfragen' : paket ? 'Anfragen' : 'An TEO geben'}
             </MockBtn>
           </div>
         </>

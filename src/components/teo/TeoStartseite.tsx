@@ -1,137 +1,116 @@
 import Link from "next/link";
-import {
-  Briefcase,
-  CalendarCheck,
-  Building,
-  CalendarClock,
-  Check,
-  Droplets,
-  FileText,
-  Flame,
-  KeyRound,
-  type LucideIcon,
-  Network,
-  PaintRoller,
-  Repeat,
-  ReceiptText,
-  SearchCheck,
-  ShieldCheck,
-  Sparkles,
-  Snowflake,
-  Wrench,
-  X,
-  Zap,
-} from "lucide-react";
-
-import { TeoFallVerlauf } from "@/components/teo/TeoFallVerlauf";
 import { TeoAblaufKarte } from "@/components/teo/TeoAblaufKarte";
+import {
+  FALL_WASSERSCHADEN,
+  TEO_SEITEN,
+  TeoEnde,
+  TeoFallSchritte,
+  TeoKopfzeile,
+  TeoMehr,
+  TeoPills,
+  TeoRatgeberAbschnitt,
+} from "@/components/teo/TeoAbschnitte";
 import { TeoEffekte } from "@/components/teo/TeoEffekte";
-import { fotoDa, TeoFoto } from "@/components/teo/TeoFoto";
-import { TEO_LINK_ANFRAGE, TeoLogo, TeoRahmen } from "@/components/teo/TeoRahmen";
-import { TeoAppAblauf } from "@/components/teo/TeoAppAblauf";
-import { TeoWortSatz } from "@/components/teo/TeoWortSatz";
-import { TeoIcon3D } from "@/components/teo/TeoIcon3D";
-import { TEO_USPS } from "@/components/teo/teo-usps";
-import { TEO_SITUATIONEN } from "@/lib/funnel/teo-anfrage";
-import { RATGEBER_PFAD, ratgeberArtikel, type RatgeberArtikel } from "@/teo/ratgeber/artikel";
-import { TeoRatgeberKarte } from "@/teo/ratgeber/TeoRatgeber";
-import { leistungPfad, TEO_LEISTUNGEN } from "@/teo/leistungen/leistungen";
-import { TEO_PAKETE, type TeoPaket } from "@/teo/leistungen/pakete";
-import { SITE_CONFIG } from "@/lib/config";
-import { MARKE } from "@/lib/marke";
+import { TeoFoto } from "@/components/teo/TeoFoto";
+import { TeoIcon3D, type TeoIconName } from "@/components/teo/TeoIcon3D";
+import { TEO_LINK_ANFRAGE, TeoRahmen } from "@/components/teo/TeoRahmen";
+import { leistungPfad } from "@/teo/leistungen/leistungen";
 
 import "@/app/teo-start.css";
 
-/** Was teo ist und was Sie davon haben (Generalunternehmer mit eigener Software). */
-const VORTEILE = [
-  { icon: Network, bild: "netzwerk", titel: "Eigene Handwerker und Partnernetz", text: "Wir sind keine Vermittlungsplattform: Vieles machen wir mit eigenen Leuten selbst, für alles andere haben wir geprüfte Betriebe in München." },
-  { icon: ShieldCheck, bild: "schild", titel: "Gewährleistung durch uns", text: "Ihr Vertragspartner sind immer wir. Wir nehmen jede Arbeit ab. Kommt ein Schaden wieder, reicht ein Klick auf „Wieder aufgetreten“." },
-  { icon: ReceiptText, bild: "rechnung", titel: "Keine Gebühren, kein Aufschlag", text: "Sie zahlen den Preis eines Fachbetriebs. Für die Koordination berechnen wir nichts extra." },
+/** Wer wir sind: vier Punkte, ausführlich auf /ueber-uns. */
+const WER = [
+  { bild: "netzwerk", titel: "Eigene Handwerker und Partnernetz", text: "Vieles machen wir selbst, für alles andere haben wir rund 70 geprüfte Betriebe in München. Wir vermitteln nicht." },
+  { bild: "schild", titel: "Ein Vertrag, eine Gewährleistung", text: "Ihr Vertragspartner sind immer wir, auch wenn mehrere Gewerke beteiligt sind." },
+  { bild: "handy", titel: "Digitale Abläufe", text: "Meldung, Termin, Fotos und Rechnung werden automatisch dokumentiert." },
+  { bild: "rechnung", titel: "Preis eines Fachbetriebs", text: "Kein Aufschlag auf die Handwerkerleistung, keine versteckten Kosten." },
+] as const satisfies readonly { bild: TeoIconName; titel: string; text: string }[];
+
+/** Was wir übernehmen: vier Bereiche mit Bisher / Mit TEO, Leistungen als Pills, Link zur Vertiefung. */
+const BEREICHE = [
+  {
+    bild: "schraubenschluessel",
+    titel: "Schäden & Reparaturen",
+    beispiele: "Rohrbruch · Heizungsausfall · Klingel defekt",
+    bisher: "Betriebe suchen, Angebote anfordern, hinterhertelefonieren und zwischen Mieter, Eigentümer und Handwerker vermitteln.",
+    teo: "Eine Meldung, egal ob von Mieter, Eigentümer oder Ihnen. Wir erledigen alles bis zur Abnahme, digital und für alle einsehbar.",
+    leistungen: ["Sanitär", "Heizung", "Elektro", "Fenster & Türen", "Schlüsseldienst", "Notdienst", "Schadenprotokoll", "Versicherungsunterlagen"],
+    href: leistungPfad("wasserschaden-mehrfamilienhaus-muenchen"),
+  },
+  {
+    bild: "kalender",
+    titel: "Wartung & Prüfpflichten",
+    beispiele: "Rauchmelder · Heizungswartung · Aufzugsprüfung",
+    bisher: "Fristen pflegen, den Überblick behalten und Servicefirmen koordinieren.",
+    teo: "Alles einmal eingetragen und immer im Blick. Auf Wunsch übernehmen wir die Dienstleister direkt.",
+    leistungen: ["Objekt-Check", "Anlagen & Baujahre", "Prüffristen", "Rauchmelder", "Heizungswartung", "Aufzug", "Hausmeister", "Winterdienst", "Reinigung & Garten"],
+    href: leistungPfad("wartung-pruefpflichten-wohnanlage"),
+  },
+  {
+    bild: "farbrolle",
+    titel: "Sanierung & Modernisierung",
+    beispiele: "Dach · Fassade · Bad · Leitungen",
+    bisher: "Vergleichsangebote anfragen, Angebote und Leistungsverzeichnisse aufbereiten, Empfehlung für die Eigentümer schreiben.",
+    teo: "Ein Ansprechpartner. Vergleichsangebote und Empfehlung aus einer Hand, für die Eigentümer verständlich aufbereitet.",
+    leistungen: ["Begutachtung", "Leistungsverzeichnis", "Vergleichsangebote", "Dach", "Fassade", "Bad & Leitungen", "Bauleitung", "Gewährleistung"],
+    href: leistungPfad("sanierung-mehrfamilienhaus-muenchen"),
+  },
+  {
+    bild: "jahresbericht",
+    titel: "Versammlung & Berichte",
+    beispiele: "Jahresbericht · Kosten je Haus · Statistiken",
+    bisher: "Zahlen sammeln, Unterlagen und Berichte selbst pflegen und aufbereiten.",
+    teo: "Alles im Portal gepflegt. Der Bericht für die Eigentümerversammlung entsteht mit einem Klick.",
+    leistungen: ["Jahresbericht", "Kosten je Haus", "Budget", "Statistiken", "Schadenhistorie", "Excel-Export"],
+    href: TEO_SEITEN.portal,
+  },
+] as const satisfies readonly { bild: TeoIconName; titel: string; beispiele: string; bisher: string; teo: string; leistungen: readonly string[]; href: string }[];
+
+/** Drei Startschritte (ausführlich auf /so-arbeiten-wir). */
+const STARTSCHRITTE = [
+  { titel: "Kennenlernen", text: "Kostenlos, bei Ihnen oder am Telefon. Wir klären, was Sie abgeben möchten." },
+  { titel: "Häuser und Regeln festlegen", text: "Je Haus die Freigabegrenze und welche Schäden Akutfälle sind." },
+  { titel: "Fälle kommen an", text: "Von Mietern, Eigentümern oder Ihnen. Ab dann übernehmen wir." },
 ] as const;
 
-/** Laufband unter dem Fallbeispiel: die Gewerke, die wir abdecken */
-const GEWERKE_BAND = ["Sanitär", "Heizung", "Elektro", "Fenster & Türen", "Dach", "Fassade", "Maler", "Bad & Leitungen", "Hausmeister", "Wartung & Prüfungen", "Winterdienst", "Reinigung & Garten"] as const;
-
-/** Alles zum Haus an einer Stelle (Funktionen des Arbeitsplatzes). */
-const HAUS = [
-  { bild: "versicherung", titel: "Schadenunterlagen für die Versicherung", text: "Ablauf, Fotos und Rechnung eines Schadens als fertiges PDF, mit einem Klick." },
-  { bild: "jahresbericht", titel: "Jahresbericht für die Versammlung", text: "Alle Vorgänge, Kosten und Prüfungen eines Hauses im Jahr, zum Ausdrucken." },
-  { bild: "anlagen", titel: "Anlagen und Prüffristen", text: "Heizung, Aufzug, Rauchmelder und mehr mit Baujahr. Fällige Prüfungen sehen Sie rechtzeitig." },
-  { bild: "budget", titel: "Budget je Haus", text: "Sie sehen jederzeit, was beauftragt und was noch frei ist. Die Kosten gibt es als Excel." },
+/** Rollen kurz (ausführlich auf /das-portal). */
+const ROLLEN = [
+  { foto: "hero-verwaltung", titel: "Verwaltung", pills: ["Alle Häuser", "Freigaben", "Budget je Haus", "Jahresbericht"], alt: "Illustration: Hausverwalter am Laptop" },
+  { foto: "hero-eigentuemer", titel: "Eigentümer & Beirat", pills: ["Stand der Aufträge", "Kosten", "Vergleichsangebote"], alt: "Illustration: Eigentümerin zuhause mit dem Handy" },
+  { foto: "rolle-mieter-illu", titel: "Mieter", pills: ["Melden per QR-Code", "Termine", "Mitteilungen"], alt: "Illustration: Mieterin scannt den QR-Aushang im Treppenhaus" },
+  { foto: "rolle-hausmeister", titel: "Handwerker & Hausmeister", pills: ["Aufträge", "Fotos", "Rundgänge"], alt: "Illustration: Hausmeister mit Klemmbrett im Innenhof" },
 ] as const;
 
-/** So starten wir: drei Schritte für eine neue Verwaltung. */
-export const START = [
-  { titel: "Kostenloses Gespräch", text: "Bei Ihnen oder am Telefon. Wir lernen Ihre Häuser kennen und klären, was Sie abgeben möchten." },
-  { titel: "Häuser und Grenze anlegen", text: "Wir legen Ihre Objekte an und je Haus den Betrag, bis zu dem wir direkt beauftragen." },
-  { titel: "Erster Auftrag", text: "Per E-Mail oder im Portal. Ab dann läuft es." },
-] as const;
-
-/** Leistungen in drei Arten, je Karte die Gewerke (keine Links). */
-const LEISTUNGEN = [
-  { icon: Wrench, bild: "schraubenschluessel", titel: "Schäden & Reparaturen", satz: "Akute Schäden beheben wir sofort, ohne auf eine Freigabe zu warten.", gewerke: ["Sanitär", "Heizung", "Elektro", "Fenster & Türen"] },
-  { icon: PaintRoller, bild: "farbrolle", titel: "Sanieren", satz: "Ein Angebot für alle Gewerke.", gewerke: ["Dach", "Fassade", "Maler", "Bad & Leitungen"] },
-  { icon: Repeat, bild: "kalender", titel: "Wiederkehrende Leistungen", satz: "Einmal vereinbart, läuft es.", gewerke: ["Hausmeister", "Wartung & Prüfungen", "Winterdienst", "Reinigung & Garten"] },
-] as const;
-
-/** Alle Beteiligten (Vorbild Lessen „Every party connected“): Foto je Rolle, darunter teo als Klammer. */
-const BETEILIGTE = [
-  { foto: "hero-verwaltung", quelle: null, icon: Briefcase, titel: "Verwaltung", text: "Alle Häuser auf einer Seite. Freigeben nur, wenn es über Ihre Grenze geht.", alt: "Illustration: Hausverwalter am Laptop" },
-  { foto: "rolle-mieter-illu", quelle: null, icon: KeyRound, titel: "Mieter", text: "Melden per QR-Code im Treppenhaus, mit Foto. Ohne Konto. Dort sehen sie auch Mitteilungen der Verwaltung, etwa wenn das Wasser abgestellt wird.", alt: "Illustration: Mieterin scannt den QR-Aushang im Treppenhaus" },
-  { foto: "rolle-hausmeister", quelle: null, icon: Wrench, titel: "Handwerker & Hausmeister", text: "Auftrag, Termin und Fotos auf dem Handy. Hausmeister haken ihre Rundgänge ab.", alt: "Illustration: Hausmeister mit Klemmbrett im Innenhof" },
-  { foto: "hero-eigentuemer", quelle: null, icon: Building, titel: "Eigentümer", text: "Sehen, was im Haus passiert, mit den Kosten je Haus.", alt: "Illustration: Eigentümerin zuhause mit dem Handy" },
-] as const;
-
-/** Icons der Leistungs-Kacheln (eine Liste mit dem Arbeitsplatz: teo/leistungen/pakete.ts) */
-const PAKET_ICON: Record<TeoPaket["icon"], LucideIcon> = {
-  "search-check": SearchCheck,
-  droplets: Droplets,
-  wrench: Wrench,
-  "key-round": KeyRound,
-  "calendar-check": CalendarCheck,
-  sparkles: Sparkles,
-  snowflake: Snowflake,
-};
-
-/** Icons der Pillen „Was ist bei Ihnen gerade los?“ (erscheinen beim Drüberfahren) */
-const SITUATION_ICON: Record<string, LucideIcon> = {
-  heizung: Flame,
-  wasser: Droplets,
-  strom: Zap,
-  angebote: FileText,
-  pruefungen: CalendarClock,
-  hausmeister: KeyRound,
-  winter: Snowflake,
-  abgeben: Building,
-};
-
-/** Drei Ratgeber-Beiträge auf der Startseite (interne Links für Google) */
-const RATGEBER_START = ["pruefpflichten-mehrfamilienhaus", "wasserschaden-mehrfamilienhaus", "sanierung-weg-vergleichsangebote"]
-  .map(ratgeberArtikel)
-  .filter((a): a is RatgeberArtikel => Boolean(a));
+/** Was die Verwaltung davon hat. */
+const NUTZEN = [
+  { bild: "headset", titel: "Zeitgewinn", text: "Fälle kommen direkt bei uns an. Handwerker, Termine und Rückfragen laufen über uns. Sie entscheiden nur, wenn es über Ihre Freigabegrenze geht." },
+  { bild: "handy", titel: "Zufriedene Eigentümer und Mieter", text: "Mieter melden einfach im Haus und bekommen schnell einen Termin. Eigentümer sehen Stand und Kosten selbst. Das spart Ihnen Beschwerden und Nachfragen." },
+  { bild: "budget", titel: "Wachstum", text: "Liegt die Technik bei uns, betreut jeder Verwalter mehr Häuser. Mit sauberen Berichten überzeugen Sie in jeder Versammlung und bei neuen Objekten." },
+] as const satisfies readonly { bild: TeoIconName; titel: string; text: string }[];
 
 export const TEO_FAQ = [
   {
     frage: "Was macht teo genau?",
     antwort:
-      "Wir sind ein Handwerksbetrieb und Generalunternehmer für Verwaltungen in München. Sie geben uns Schäden, Reparaturen, Wartungen und Sanierungen. Wir erledigen sie selbst oder mit Partnerbetrieben. Sie haben einen Ansprechpartner und bekommen eine Rechnung.",
+      "Wir sind der technische Dienstleister für Hausverwaltungen in München. Sie geben uns Schäden, Wartungen und Sanierungen. Wir erledigen sie mit eigenen Handwerkern oder geprüften Partnerbetrieben, von der Meldung bis zur Abnahme. Sie haben einen Ansprechpartner und bekommen eine Rechnung.",
   },
   {
-    frage: "Was kostet teo?",
-    antwort: "So viel wie eine direkte Beauftragung. Auf die Handwerkerleistung kommt kein Aufschlag. Die Software ist dabei.",
-  },
-  {
-    frage: "Ist teo eine Software?",
+    frage: "Wir haben schon Handwerker. Warum teo?",
     antwort:
-      "Nein, ein Handwerksbetrieb. Unser Portal gibt es dazu. Sie können es nutzen oder ganz per E-Mail mit uns arbeiten: Aufträge schicken, Angebote freigeben, Rechnungen bekommen.",
+      "Ihre Handwerker bleiben. Viele Verwaltungen geben uns zuerst, was liegen bleibt: Aufträge mit mehreren Gewerken, Notfälle am Abend oder eine Sanierung mit Vergleichsangeboten.",
   },
   {
-    frage: "Was wird aus unserem Hausmeister?",
-    antwort: "Er bleibt. Er sieht seine Aufgaben auf dem Handy und schaut sich Meldungen auf Wunsch zuerst an. Was er nicht lösen kann, übernimmt ein Fachbetrieb.",
+    frage: "Was kostet das?",
+    antwort:
+      "Reparatur, Wartung und Sanierung zum Preis eines Fachbetriebs, ohne Aufschlag auf die Handwerkerleistung. Vergleichsangebote mit einheitlichem Leistungsverzeichnis gibt es als Pauschale auf Anfrage, verrechnet, wenn wir ausführen. Provisionen von Handwerkern nehmen wir nicht.",
   },
   {
     frage: "Wer ist unser Vertragspartner, wer haftet?",
     antwort: "Wir. Sie haben einen Vertrag und bekommen eine Rechnung, auch wenn mehrere Betriebe beteiligt waren. Taucht später ein Mangel auf, kümmern wir uns darum.",
+  },
+  {
+    frage: "Müssen wir eine Software einführen?",
+    antwort: "Nein. Sie können alles per E-Mail mit uns machen: Aufträge schicken, Angebote über einen Link freigeben, Rechnungen bekommen. Das Portal ist dabei, wenn Sie es nutzen möchten.",
   },
   {
     frage: "Was passiert bei einem akuten Schaden?",
@@ -139,12 +118,8 @@ export const TEO_FAQ = [
       "Läuft Wasser aus, fällt der Strom aus oder ist eine Wohnung kalt, legen wir sofort los, ohne auf eine Freigabe zu warten. Welche Fälle das sind, legen Sie je Haus fest. So halten Sie den Schaden gering, wie es auch die Versicherung verlangt.",
   },
   {
-    frage: "Wie schnell kommt jemand?",
-    antwort: "Notfälle haben Vorrang. Wie schnell jemand da ist, hängt von Gewerk und Uhrzeit ab. Das sagen wir Ihnen sofort.",
-  },
-  {
-    frage: "Behalten wir die Kontrolle?",
-    antwort: "Ja. Sie legen pro Haus fest, bis zu welchem Betrag wir direkt beauftragen. Alles darüber geben Sie frei. Bei akuten Schäden, etwa einem Rohrbruch, legen wir sofort los.",
+    frage: "Was wird aus unserem Hausmeister?",
+    antwort: "Er bleibt. Er sieht seine Aufgaben auf dem Handy und schaut sich Meldungen auf Wunsch zuerst an. Was er nicht lösen kann, übernimmt ein Fachbetrieb.",
   },
   {
     frage: "Wo ist teo tätig?",
@@ -156,28 +131,30 @@ export function TeoStartseite() {
   return (
     <TeoRahmen>
       <TeoEffekte />
-      <section className="ts-hero">
+      <section className="ts-hero ts-hero--neu">
         <div className="ts-formen" aria-hidden="true">
           <span className="ts-formen__blau" />
           <span className="ts-formen__gold" />
           <span className="ts-formen__rot" />
         </div>
         <div className="teo-innen ts-hero__kopf">
+          <p className="tn-kicker">Für Hausverwaltungen</p>
           <h1>
-            <span className="ts-hero__zeile">Ihr Handwerksservice</span>{" "}
-            <span className="ts-hero__zeile ts-hero__zeile--lang ts-blau">für Hausverwaltungen.</span>{" "}
-            <span className="ts-hero__zeile ts-hero__zeile--klein">In und rund um München.</span>
+            <span className="ts-hero__zeile">Wir entlasten Sie</span>{" "}
+            <span className="ts-hero__zeile ts-blau">bei der technischen Verwaltung.</span>
           </h1>
-          <p className="ts-hero__satz">Wir sind Handwerksbetrieb und Generalunternehmer: Wir arbeiten selbst mit und holen bei Bedarf geprüfte Fachbetriebe dazu. Sie geben einen Schaden einmal an uns weiter, um alles Weitere kümmern wir uns bis zur Abnahme. Den Stand sehen alle Beteiligten jederzeit im Portal.</p>
-          <div className="teo-aktionen ts-zentriert">
+          <p className="ts-hero__satz">
+            Als technischer Dienstleister übernehmen wir Schäden, Wartung und Sanierung Ihrer Häuser, von der Meldung bis zur Abnahme. Mit eigenen Handwerkern, geprüften Partnern und
+            digitalen Abläufen, die für alle Beteiligten transparent sind.
+          </p>
+          <div className="teo-aktionen ts-zentriert tn-hero-aktionen">
             <Link href={TEO_LINK_ANFRAGE} className="teo-btn">
-              Kontakt aufnehmen
+              Gespräch vereinbaren
             </Link>
-            <a href={SITE_CONFIG.phoneHref} className="teo-btn teo-btn--rand">
-              {MARKE.firma.telefon}
+            <a href="#leistungen" className="tn-textlink">
+              Was wir übernehmen ↓
             </a>
           </div>
-          <p className="ts-hero__zielgruppe">Für Haus-, WEG- und Mietverwaltungen, Eigentümergemeinschaften und Bestandshalter.</p>
         </div>
         <div className="ts-breit">
           <div className="ts-buehne ts-buehne--hero">
@@ -189,207 +166,125 @@ export function TeoStartseite() {
             <TeoAblaufKarte />
           </div>
         </div>
-        <ul className="teo-innen ts-usp-leiste">
-          {TEO_USPS.map((u) => (
-            <li key={u.text}>
-              <span className="ts-usp-leiste__icon ts-usp-leiste__icon--bild">
-                <TeoIcon3D name={u.bild} size={40} />
-              </span>
-              {u.text}
-            </li>
-          ))}
-        </ul>
       </section>
 
-      <section className="ts-abschnitt" id="problem">
+      <section className="ts-abschnitt" id="wer">
         <div className="teo-innen">
-          <h2 className="ts-zentriert-text">Ein Wasserschaden, von Montag bis Freitag</h2>
-          <p className="ts-warum__satz">So läuft ein typischer Fall bei uns. Sie geben ihn einmal ab und sehen jeden Schritt.</p>
-          <TeoFallVerlauf />
-        </div>
-      </section>
-
-      <div className="ts-band" aria-hidden="true">
-        <div className="ts-band__lauf">
-          {[0, 1].map((n) => (
-            <span key={n}>
-              {GEWERKE_BAND.map((g) => (
-                <span key={g} className="ts-band__eintrag">
-                  {g}
-                </span>
-              ))}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <section className="ts-abschnitt ts-abschnitt--satz" aria-label="Kurz gesagt">
-        <div className="teo-innen">
-          <TeoWortSatz text="Sie geben einen Schaden einmal ab. Um alles Weitere kümmern wir uns, vom Termin bis zur Rechnung." />
-        </div>
-      </section>
-
-      <section className="ts-abschnitt ts-abschnitt--eng" id="leistungen">
-        <div className="teo-innen">
-          <h2 className="ts-zentriert-text">Was wir übernehmen</h2>
-          <ul className="ts-leistungen">
-            {LEISTUNGEN.map((l) => (
-              <li key={l.titel} className="ts-leistungen__karte">
-                <TeoIcon3D name={l.bild} size={72} className="ts-leistungen__bild" />
-                <h3>{l.titel}</h3>
-                <p>{l.satz}</p>
-                <ul className="ts-leistungen__gewerke">
-                  {l.gewerke.map((g) => (
-                    <li key={g}>{g}</li>
-                  ))}
-                </ul>
+          <TeoKopfzeile
+            kicker="Wer wir sind"
+            titel="Handwerksbetrieb mit eigener Software"
+            satz="Wir arbeiten selbst mit und haben jeden Schritt von der Meldung bis zur Rechnung digitalisiert. So geht nichts verloren, und Sie sehen jederzeit, wo ein Auftrag steht."
+          />
+          <ul className="tn-wer">
+            {WER.map((w) => (
+              <li key={w.titel}>
+                <TeoIcon3D name={w.bild} size={64} />
+                <h3>{w.titel}</h3>
+                <p>{w.text}</p>
               </li>
             ))}
           </ul>
-          <h3 className="ts-pakete__titel">Unsere Leistungen für Verwaltungen</h3>
-          <ul className="ts-pakete">
-            {TEO_PAKETE.map((pk) => {
-              const Icon = PAKET_ICON[pk.icon];
-              return (
-                <li key={pk.id} className={pk.id === "objekt-check" ? "ts-pakete__breit" : undefined}>
-                  <Link href={`${TEO_LINK_ANFRAGE}?l=${pk.id}`} className="ts-pakete__kachel">
-                    <span className="ts-pakete__icon" aria-hidden="true">
-                      <Icon size={20} strokeWidth={2} />
-                    </span>
-                    <span className="ts-pakete__text">
-                      <strong>{pk.titel}</strong>
-                      <span>{pk.satz}</span>
-                    </span>
-                    <span className="ts-pakete__mehr">Anfragen</span>
+          <TeoMehr href={TEO_SEITEN.ueberUns}>Mehr über uns</TeoMehr>
+        </div>
+      </section>
+
+      <section className="ts-abschnitt ts-abschnitt--warm" id="leistungen">
+        <div className="teo-innen">
+          <TeoKopfzeile kicker="Was wir übernehmen" titel="Das nehmen wir Ihnen ab" />
+          <div className="tn-bereiche">
+            {BEREICHE.map((b) => (
+              <article key={b.titel} className="tn-bereich">
+                <div className="tn-bereich__kopf">
+                  <TeoIcon3D name={b.bild} size={56} />
+                  <div>
+                    <h3>{b.titel}</h3>
+                    <p className="tn-bereich__bsp">{b.beispiele}</p>
+                  </div>
+                </div>
+                <div className="tn-wechsel">
+                  <div className="tn-wechsel__bisher">
+                    <span>Bisher</span>
+                    <p>{b.bisher}</p>
+                  </div>
+                  <div className="tn-wechsel__teo">
+                    <span>Mit teo</span>
+                    <p>{b.teo}</p>
+                  </div>
+                </div>
+                <div className="tn-bereich__fuss">
+                  <details>
+                    <summary>Alle Leistungen</summary>
+                    <TeoPills items={b.leistungen} />
+                  </details>
+                  <Link href={b.href} className="tn-bereich__mehr" aria-label={`Mehr zu ${b.titel}`}>
+                    Mehr →
                   </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="ts-pakete__hinweis">Ohne Preisliste: Wir melden uns mit einem Angebot für Ihr Haus.</p>
-          <nav className="ts-leistungen-links" aria-label="Leistungen im Detail">
-            {TEO_LEISTUNGEN.map((l) => (
-              <Link key={l.slug} href={leistungPfad(l.slug)}>
-                {l.name}
-              </Link>
+                </div>
+              </article>
             ))}
-          </nav>
-        </div>
-      </section>
-
-      <TeoAppAblauf />
-
-      <section className="ts-abschnitt" id="haus">
-        <div className="teo-innen">
-          <h2 className="ts-zentriert-text">Alles zum Haus an einer Stelle</h2>
-          <ul className="ts-icons ts-icons--vier ts-icons--blau">
-            {HAUS.map((h) => (
-              <li key={h.titel}>
-                <TeoIcon3D name={h.bild} size={72} className="ts-icons__bild" />
-                <h3>{h.titel}</h3>
-                <p>{h.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="ts-abschnitt ts-abschnitt--warm" id="rollen">
-        <div className="teo-innen">
-          <h2 className="ts-zentriert-text">Für alle Beteiligten im Haus</h2>
-          <div className="ts-beteiligte">
-            <ul className="ts-beteiligte__karten">
-              {BETEILIGTE.map((b) => (
-                <li key={b.titel}>
-                  <TeoFoto
-                    name={b.quelle && !fotoDa(b.foto) ? b.quelle : b.foto}
-                    alt={b.alt}
-                    className="ts-beteiligte__foto"
-                    ersatz={
-                      <span className="ts-beteiligte__ersatz" aria-hidden="true">
-                        <b.icon size={40} strokeWidth={1.4} />
-                      </span>
-                    }
-                  />
-                  <h3>{b.titel}</h3>
-                  <p>{b.text}</p>
-                </li>
-              ))}
-            </ul>
-            <div className="ts-beteiligte__system">
-              <span className="ts-beteiligte__logo" aria-hidden="true">
-                <TeoLogo hell />
-              </span>
-              <p>
-                <b>Verbindet alle.</b> Ein Vorgang, ein Stand, für jeden die passende Ansicht.
-              </p>
-            </div>
           </div>
         </div>
       </section>
 
-      <section className="ts-abschnitt" id="was-teo-ist">
+      <section className="ts-abschnitt" id="praxisfall">
         <div className="teo-innen">
-          <h2 className="ts-zentriert-text">Ein Handwerksbetrieb mit eigener Software</h2>
-          <p className="ts-warum__satz">
-            Den Ablauf von der Meldung bis zur Rechnung haben wir selbst digitalisiert. Deshalb geht bei uns weniger verloren als am Telefon.
-          </p>
-          <ul className="ts-icons ts-icons--drei ts-icons--blau">
-            {VORTEILE.map((f) => (
-              <li key={f.titel}>
-                <TeoIcon3D name={f.bild} size={72} className="ts-icons__bild" />
-                <h3>{f.titel}</h3>
-                <p>{f.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="ts-abschnitt ts-abschnitt--eng ts-abschnitt--warm" id="start">
-        <div className="teo-innen">
-          <h2 className="ts-zentriert-text">So fangen wir an</h2>
-          <ol className="ts-start">
-            {START.map((st, i) => (
-              <li key={st.titel}>
-                <span className="ts-app__nr">{i + 1}</span>
-                <h3>{st.titel}</h3>
-                <p>{st.text}</p>
+          <TeoKopfzeile kicker="So arbeiten Sie mit uns" titel="Einmal eingerichtet, läuft es" />
+          <ol className="tn-start">
+            {STARTSCHRITTE.map((s, i) => (
+              <li key={s.titel}>
+                <span className="tn-start__nr">{i + 1}</span>
+                <h3>{s.titel}</h3>
+                <p>{s.text}</p>
               </li>
             ))}
           </ol>
-          <p className="ts-kosten__zeile">
-            Für Sie ändert sich nichts, was Sie nicht wollen. Ihre Handwerker und Systeme bleiben. Sie können mit einem Auftrag oder einem Objekt anfangen.
-          </p>
-          <div className="ts-einstieg">
-            <h3 className="ts-einstieg__frage">Was ist bei Ihnen gerade los?</h3>
-            <ul className="ts-einstieg__liste">
-              {TEO_SITUATIONEN.map((s) => (
-                <li key={s.id}>
-                  <Link href={`${TEO_LINK_ANFRAGE}?s=${s.id}`}>
-                    {(() => {
-                      const Icon = SITUATION_ICON[s.id];
-                      return Icon ? (
-                        <span className="ts-einstieg__icon" aria-hidden="true">
-                          <Icon size={16} strokeWidth={2} />
-                        </span>
-                      ) : null;
-                    })()}
-                    {s.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link href={TEO_LINK_ANFRAGE} className="ts-einstieg__anderes">
-                  Etwas anderes
-                </Link>
-              </li>
-            </ul>
+          <div className="tn-zwischen">
+            <h3>So läuft ein Fall bei uns: ein Wasserschaden</h3>
+            <p>Sie müssen nichts anstoßen und sehen trotzdem jeden Schritt.</p>
           </div>
+          <TeoFallSchritte schritte={FALL_WASSERSCHADEN} />
+          <TeoMehr href={TEO_SEITEN.soArbeitenWir}>Mehr zur Zusammenarbeit und weitere Praxisfälle</TeoMehr>
         </div>
       </section>
 
-      <section className="ts-abschnitt" id="faq">
+      <section className="ts-abschnitt ts-abschnitt--warm" id="portal">
+        <div className="teo-innen">
+          <TeoKopfzeile
+            kicker="Alles zum Haus an einer Stelle"
+            titel="Jeder sieht, was ihn betrifft"
+            satz="Ein Portal für alle Beteiligten. Sie können es nutzen oder ganz per E-Mail mit uns arbeiten."
+          />
+          <ul className="tn-rollen">
+            {ROLLEN.map((r) => (
+              <li key={r.titel}>
+                <TeoFoto name={r.foto} alt={r.alt} className="tn-rollen__foto" />
+                <div>
+                  <h3>{r.titel}</h3>
+                  <TeoPills items={r.pills} />
+                </div>
+              </li>
+            ))}
+          </ul>
+          <TeoMehr href={TEO_SEITEN.portal}>Das Portal im Detail</TeoMehr>
+        </div>
+      </section>
+
+      <section className="ts-abschnitt" id="nutzen">
+        <div className="teo-innen">
+          <TeoKopfzeile kicker="Was Sie davon haben" titel="Mehr Zeit für Ihre Eigentümer" />
+          <ul className="tn-nutzen">
+            {NUTZEN.map((n) => (
+              <li key={n.titel}>
+                <TeoIcon3D name={n.bild} size={52} />
+                <h3>{n.titel}</h3>
+                <p>{n.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="ts-abschnitt ts-abschnitt--warm" id="faq">
         <div className="teo-innen">
           <div className="ts-faq">
             <h2 className="ts-zentriert-text">Häufige Fragen</h2>
@@ -405,54 +300,9 @@ export function TeoStartseite() {
         </div>
       </section>
 
-      <section className="ts-abschnitt ts-abschnitt--warm" id="ratgeber">
-        <div className="teo-innen">
-          <h2 className="ts-zentriert-text">Ratgeber für Verwaltungen</h2>
-          <div className="tr-raster ts-ratgeber">
-            {RATGEBER_START.map((a) => (
-              <TeoRatgeberKarte key={a.slug} a={a} />
-            ))}
-          </div>
-          <p className="ts-ratgeber__alle">
-            <Link href={RATGEBER_PFAD} className="teo-btn teo-btn--rand">
-              Alle Beiträge
-            </Link>
-          </p>
-        </div>
-      </section>
+      <TeoRatgeberAbschnitt warm={false} />
 
-      <section className="ts-ende" id="kontakt">
-        <div className="ts-formen ts-formen--dunkel" aria-hidden="true">
-          <span className="ts-formen__blau" />
-          <span className="ts-formen__gold" />
-          <span className="ts-formen__rot" />
-        </div>
-        <div className="teo-innen ts-ende__innen">
-          <div className="ts-ende__text">
-            <h2 className="ts-zweizeilig">
-              <span>Schaden, Wartung, Sanierung?</span> <span className="ts-ende__blau">Machen wir.</span>
-            </h2>
-            <div className="ts-ende__aktionen">
-              <Link href={TEO_LINK_ANFRAGE} className="teo-btn teo-btn--hell">
-                Kontakt aufnehmen
-              </Link>
-              <a className="ts-ende__mail" href={SITE_CONFIG.phoneHref}>
-                {MARKE.firma.telefon}
-              </a>
-              <a className="ts-ende__mail" href={`mailto:${MARKE.firma.email}`}>
-                {MARKE.firma.email}
-              </a>
-            </div>
-          </div>
-          <TeoFoto name="ende-haeuser" alt="Illustration: Münchner Altbau-Häuserzeile im Abendlicht" className="ts-ende__bild" />
-        </div>
-      </section>
-
-      <div className="ts-mobil-cta">
-        <Link href={TEO_LINK_ANFRAGE} className="teo-btn">
-          Kontakt aufnehmen
-        </Link>
-      </div>
+      <TeoEnde titel="Was steht bei Ihnen gerade an?" blau="Sprechen wir darüber." />
     </TeoRahmen>
   );
 }

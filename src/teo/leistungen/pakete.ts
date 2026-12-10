@@ -4,6 +4,7 @@
  */
 export type TeoPaketId =
   | "objekt-check"
+  | "vergleichsangebote"
   | "schaden"
   | "kleinreparatur"
   | "wohnungswechsel"
@@ -16,13 +17,14 @@ export type TeoPaket = {
   titel: string;
   satz: string;
   /** Lucide-Icon-Name (Website) */
-  icon: "search-check" | "droplets" | "wrench" | "key-round" | "calendar-check" | "sparkles" | "snowflake";
+  icon: "search-check" | "files" | "droplets" | "wrench" | "key-round" | "calendar-check" | "sparkles" | "snowflake";
   /** Gewerk-Bereich für die Anfrage im CRM */
   bereich: string;
 };
 
 export const TEO_PAKETE: TeoPaket[] = [
   { id: "objekt-check", titel: "Objektbegehung", satz: "Wir gehen mit Ihnen durchs Haus und beraten Sie, was sich reparieren oder verbessern lässt. Zum Kennenlernen kostenlos.", icon: "search-check", bereich: "sonstiges" },
+  { id: "vergleichsangebote", titel: "Vergleichsangebote", satz: "Für Sanierung und größere Maßnahmen: Wir holen vergleichbare Angebote aus unserem Partnernetz ein.", icon: "files", bereich: "sonstiges" },
   { id: "schaden", titel: "Schaden beheben", satz: "Vom Rohrbruch bis zum Heizungsausfall, mit Fotos und Unterlagen für die Versicherung.", icon: "droplets", bereich: "sanitaer" },
   { id: "kleinreparatur", titel: "Kleinreparaturen", satz: "Klingel, Tür, Licht: schnell erledigt, ohne viele Anrufe.", icon: "wrench", bereich: "sonstiges" },
   { id: "wohnungswechsel", titel: "Wohnungswechsel", satz: "Übergabe, Malern, Reparaturen, damit die Wohnung wieder vermietet werden kann.", icon: "key-round", bereich: "maler" },

@@ -18,9 +18,9 @@ const title =
 const description =
   "Bau, Umbau und Sanierung in München: eigene Gewerke, Elektrotechnik unter Meisterleitung und rund 70 Partnerbetriebe. Ein Ansprechpartner von der Besichtigung bis zur Abnahme.";
 
-const teoTitle = `Handwerker und Generalunternehmer für Hausverwaltungen in München | ${MARKE.nameLang}`;
+const teoTitle = `Technischer Dienstleister für Hausverwaltungen in München | ${MARKE.nameLang}`;
 const teoDescription =
-  "Servus TEO ist Handwerksbetrieb und Generalunternehmer für Hausverwaltungen in München: alle Gewerke von der Reparatur bis zur Sanierung, ein Vertragspartner, eine Rechnung, zum Preis eines Fachbetriebs.";
+  "Servus TEO entlastet Hausverwaltungen in München bei der technischen Verwaltung: Schäden, Wartung und Sanierung von der Meldung bis zur Abnahme, mit eigenen Handwerkern, geprüften Partnern und digitalen Abläufen.";
 
 export async function generateMetadata(): Promise<Metadata> {
   if (istTeo) {

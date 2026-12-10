@@ -2,12 +2,27 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PageLayout } from "@/components/layout/PageLayout";
+import { TeoUeberUns } from "@/components/teo/TeoUeberUns";
+import { istTeo, MARKE, MARKE_WEBSITE_URL } from "@/lib/marke";
+import { isStagingDeploy } from "@/lib/staging";
 
-export const metadata: Metadata = {
-  title: "Über uns — Bärenwald München",
-  description:
-    "Generalunternehmer und Handwerksbetrieb in München: eigene Gewerke, Elektrotechnik unter Meisterleitung und rund 70 Partnerbetriebe. Ein Ansprechpartner, dokumentierte Projekte.",
-};
+const teoTitel = `Über uns: technischer Dienstleister für Hausverwaltungen | ${MARKE.nameLang}`;
+const teoBeschreibung =
+  "Aus einem Münchner Handwerksbetrieb entstanden: teo übernimmt Schäden, Wartung und Sanierung für Hausverwaltungen, mit eigenen Handwerkern, rund 70 Partnerbetrieben und digitalen Abläufen.";
+
+export const metadata: Metadata = istTeo
+  ? {
+      title: { absolute: teoTitel },
+      description: teoBeschreibung,
+      alternates: { canonical: `${MARKE_WEBSITE_URL}/ueber-uns` },
+      robots: isStagingDeploy() ? { index: false, follow: false } : { index: true, follow: true },
+      openGraph: { type: "website", title: teoTitel, description: teoBeschreibung, url: `${MARKE_WEBSITE_URL}/ueber-uns` },
+    }
+  : {
+      title: "Über uns — Bärenwald München",
+      description:
+        "Generalunternehmer und Handwerksbetrieb in München: eigene Gewerke, Elektrotechnik unter Meisterleitung und rund 70 Partnerbetriebe. Ein Ansprechpartner, dokumentierte Projekte.",
+    };
 
 const PROCESS_ITEMS = [
   "Checklisten",
@@ -35,6 +50,7 @@ const CLOSING_BULLETS = [
 ] as const;
 
 export default function UeberUnsPage() {
+  if (istTeo) return <TeoUeberUns />;
   return (
     <PageLayout>
       <div className="baerenwald-landing">

@@ -34,7 +34,7 @@ const BASE_URL = publicSiteOrigin();
 const staging = isStagingDeploy();
 
 const BESCHREIBUNG = istTeo
-  ? "Handwerksbetrieb und Generalunternehmer für Hausverwaltungen in München — alle Gewerke, ein Vertragspartner, eine Rechnung, zum Preis eines Fachbetriebs."
+  ? "Technischer Dienstleister für Hausverwaltungen in München — Schäden, Wartung und Sanierung von der Meldung bis zur Abnahme, ein Vertragspartner, digitale Abläufe."
   : "Generalunternehmer & Handwerksbetrieb in München — Bau, Umbau und Sanierung mit eigenen Gewerken und rund 70 Partnerbetrieben. Ein Ansprechpartner.";
 /** Vorschau-Titel (Open Graph / Twitter) */
 const VORSCHAU_TITEL = istTeo

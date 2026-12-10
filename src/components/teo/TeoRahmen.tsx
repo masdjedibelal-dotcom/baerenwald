@@ -36,17 +36,17 @@ function TeoKopf() {
         </Link>
         <nav className="teo-kopf__nav" aria-label="Hauptnavigation">
           <Link href="/#leistungen">Leistungen</Link>
-          <Link href="/#was-teo-ist">Was wir sind</Link>
-          <Link href="/#ablauf">So arbeiten wir</Link>
-          <Link href="/#faq">Fragen</Link>
+          <Link href="/so-arbeiten-wir">So arbeiten wir</Link>
+          <Link href="/das-portal">Portal</Link>
+          <Link href="/ueber-uns">Über uns</Link>
           <Link href="/ratgeber">Ratgeber</Link>
         </nav>
         <div className="teo-kopf__aktionen">
           <Link href="/portal/login" className="teo-kopf__login">
-            Zum Portal
+            Login
           </Link>
           <Link href={TEO_LINK_ANFRAGE} className="teo-btn teo-btn--klein">
-            Kontakt aufnehmen
+            Gespräch vereinbaren
           </Link>
         </div>
       </div>
@@ -62,7 +62,7 @@ function TeoFuss() {
         <div className="teo-fuss__marke">
           <TeoLogo hell />
           <p className="teo-fuss__claim">Machen wir.</p>
-          <p className="teo-fuss__satz">Handwerksbetrieb und Generalunternehmer für Hausverwaltungen in München.</p>
+          <p className="teo-fuss__satz">Technischer Dienstleister für Hausverwaltungen in München.</p>
           <p className="teo-fuss__adresse">
             {f.firmenname} · {f.strasse} {f.hausnummer} · {f.plz} {f.ort}
             <br />
@@ -72,11 +72,12 @@ function TeoFuss() {
         </div>
         <nav className="teo-fuss__links teo-fuss__links--seite" aria-label="Fußzeile">
           <Link href="/#leistungen">Leistungen</Link>
-          <Link href="/#was-teo-ist">Was wir sind</Link>
-          <Link href="/#ablauf">So arbeiten wir</Link>
+          <Link href="/so-arbeiten-wir">So arbeiten wir</Link>
+          <Link href="/das-portal">Portal</Link>
+          <Link href="/ueber-uns">Über uns</Link>
           <Link href="/#faq">Fragen</Link>
           <Link href="/ratgeber">Ratgeber</Link>
-          <Link href={TEO_LINK_ANFRAGE}>Kontakt aufnehmen</Link>
+          <Link href={TEO_LINK_ANFRAGE}>Gespräch vereinbaren</Link>
           <Link href="/portal/login">{MARKE.portalName} anmelden</Link>
         </nav>
         <nav className="teo-fuss__links teo-fuss__links--recht" aria-label="Rechtliches">

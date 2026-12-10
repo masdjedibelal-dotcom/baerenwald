@@ -13,6 +13,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (!MARKE.marketingSeite) {
     return [
       { url: BASE, lastModified: new Date(), changeFrequency: "monthly", priority: 1.0 },
+      ...["/so-arbeiten-wir", "/das-portal", "/ueber-uns"].map((pfad) => ({
+        url: `${BASE}${pfad}`,
+        lastModified: new Date(),
+        changeFrequency: "monthly" as const,
+        priority: 0.9,
+      })),
       ...TEO_LEISTUNGEN.map((l) => ({
         url: `${BASE}${leistungPfad(l.slug)}`,
         lastModified: new Date(),
